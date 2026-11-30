@@ -42,7 +42,7 @@ nav a:hover{background:rgba(255,255,255,.12);color:#fff;text-decoration:none}
 .stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:var(--radius);padding:14px}
 .stat b{display:block;font-size:1.5rem;color:var(--gold)}
 .stat span{font-size:.9rem;color:#CFE0F2}
-section{padding:36px 0}
+section{padding:36px 0;scroll-margin-top:90px}
 h2{font-size:1.5rem;margin-bottom:6px}
 h3{margin-bottom:4px}
 .lead{color:var(--muted);margin-bottom:18px}
@@ -70,15 +70,16 @@ label{font-weight:700;display:block;margin-bottom:4px}
 .chip.on{background:var(--brand);color:#fff;border-color:var(--brand)}
 .checklist{list-style:none;padding:0}
 .checklist li{padding:10px 0;border-bottom:1px solid var(--line);font-size:.98rem}
-.checklist label{display:flex;gap:10px;align-items:flex-start;font-weight:400;cursor:pointer}
-.checklist input{width:auto;margin-top:6px;accent-color:var(--brand)}
+.checklist label{display:flex;gap:10px;align-items:flex-start;justify-content:flex-start;font-weight:400;cursor:pointer}
+.checklist input{width:auto;margin-top:6px;accent-color:var(--brand);flex:0 0 auto}
+.checklist label span{flex:0 1 auto}
 .checklist li.done{color:var(--muted);text-decoration:line-through}
 .progress{height:10px;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:14px}
 .progress i{display:block;height:100%;background:var(--gold-500);width:0}
 footer{background:var(--navy-950);color:#CFE0F2;padding:28px 0;text-align:center}
 footer a{color:var(--gold)}
 ul{padding-inline-start:20px}
-@media(max-width:560px){.hero{padding:32px 0 40px}nav{width:100%}}
+@media(max-width:560px){.hero{padding:32px 0 40px}nav{width:100%}section{scroll-margin-top:210px}}
 </style>
 </head>
 <body>
@@ -182,7 +183,7 @@ ul{padding-inline-start:20px}
 <section id="ramadan">
   <div class="wrap">
     <h2>🌙 وجبات رمضان — من شغلنا اليومي في شؤون العاملين</h2>
-    <p class="lead">في رمضان تقدّم الشركة وجبات إفطار لعمال الوردية الثانية فقط، مع عصير واحد لكل عامل، طوال الشهر كله. ومهمة شؤون العاملين كل يوم: جمع عدد الحاضرين من الوردية الثانية، وتجهيز الأوراق (الكشوف) الخاصة بالوجبات.</p>
+    <p class="lead">في رمضان تقدّم الشركة وجبات إفطار لعمال الوردية الثانية فقط، مع عصير واحد لكل عامل، طوال الشهر كله. ومهمة شؤون العاملين كل يوم: جمع عدد الحاضرين من الوردية الثانية، وتجهيز الأوراق الخاصة بالوجبات.</p>
     <div class="grid cols-2">
       <div class="card">
         <h3>كيف تسير الأمور كل يوم؟</h3>
@@ -379,7 +380,7 @@ function renderDocs(){
   document.getElementById('docBar').style.width = (done / DOCS.length * 100) + '%';
   document.getElementById('docCount').textContent = 'مكتمل: ' + done + ' من ' + DOCS.length + ' مستنداً';
   document.getElementById('docList').innerHTML = DOCS.map(function(d, i){
-    return '<li class="' + (state[i] ? 'done' : '') + '"><label><input type="checkbox" data-i="' + i + '"' + (state[i] ? ' checked' : '') + '> ' + d + '</label></li>';
+    return '<li class="' + (state[i] ? 'done' : '') + '"><label><input type="checkbox" data-i="' + i + '"' + (state[i] ? ' checked' : '') + '><span>' + d + '</span></label></li>';
   }).join('');
   document.querySelectorAll('#docList input').forEach(function(cb){
     cb.addEventListener('change', function(){
