@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>شؤون الموظفين — HR &amp; Personnel | Amr Mahdey</title>
+<meta name="description" content="دليل عملي لشؤون الموظفين في مصر: أساسيات قانون العمل، دليل الإجازات، حاسبة مكافأة نهاية الخدمة، الحضور والورديات، وجبات رمضان، وملف الموظف.">
+<style>
+:root{
+  --navy-950:#0A1B33; --navy-900:#10233F; --navy-800:#16365C; --brand:#1F4E8C; --brand-2:#2E6DB4;
+  --gold:#FFD666; --gold-500:#E9B949; --gold-text:#92600A; --gold-soft:#FEF3C7;
+  --bg:#EEF2F7; --surface:#FFFFFF; --surface-2:#F5F8FB; --ink:#17222E; --muted:#5B6B7C;
+  --line:#DBE2EA; --line-strong:#C3CEDB; --good:#067647; --good-bg:#DCFAE6;
+  --bad:#B42318; --bad-bg:#FEF3F2; --accent:#0EA5E9; --radius:14px;
+}
+html[data-theme="dark"]{
+  --bg:#0B1424; --surface:#152238; --surface-2:#1B2C47; --ink:#E6EDF5; --muted:#93A3B8;
+  --line:#27394F; --line-strong:#3A4F6A; --brand:#3B82F6; --brand-2:#60A5FA;
+  --gold-text:#FFD666; --gold-soft:#2A2410; --good-bg:#0E3B2C; --bad-bg:#3B1414;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+header{background:linear-gradient(135deg,var(--navy-900),var(--navy-950));color:#fff;position:sticky;top:0;z-index:10}
+.topbar{display:flex;align-items:center;gap:12px;padding:12px 0;flex-wrap:wrap}
+.brand{font-weight:800;font-size:1.25rem;color:#fff}
+.brand span{color:var(--gold)}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-inline-start:auto}
+nav a{color:#CFE0F2;padding:6px 10px;border-radius:8px;font-size:.95rem}
+nav a:hover{background:rgba(255,255,255,.12);color:#fff;text-decoration:none}
+.btn{border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);border-radius:10px;padding:6px 12px;cursor:pointer;font-size:.9rem;font-family:inherit}
+.btn.primary{background:var(--gold-500);border-color:var(--gold-500);color:#1A1405;font-weight:700}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#1A1405;font-weight:700}
+.hero{background:linear-gradient(135deg,var(--navy-900),var(--navy-800));color:#fff;padding:48px 0 56px;text-align:center}
+.hero h1{font-size:clamp(1.6rem,5vw,2.6rem);line-height:1.4}
+.hero h1 span{color:var(--gold)}
+.hero p{color:#CFE0F2;max-width:720px;margin:14px auto 0}
+.hero .cta{margin-top:22px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:28px}
+.stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:var(--radius);padding:14px}
+.stat b{display:block;font-size:1.5rem;color:var(--gold)}
+.stat span{font-size:.9rem;color:#CFE0F2}
+section{padding:36px 0}
+h2{font-size:1.5rem;margin-bottom:6px}
+h3{margin-bottom:4px}
+.lead{color:var(--muted);margin-bottom:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.grid{display:grid;gap:14px}
+.grid.cols-2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.grid.cols-3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.tag{display:inline-block;background:var(--gold-soft);color:var(--gold-text);border-radius:20px;padding:2px 10px;font-size:.8rem;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:start;vertical-align:top}
+th{background:var(--surface-2)}
+input,select{width:100%;padding:10px;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--ink);font-family:inherit;font-size:1rem}
+label{font-weight:700;display:block;margin-bottom:4px}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.result{margin-top:14px}
+.result .row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);flex-wrap:wrap}
+.result .row b{font-family:monospace;direction:ltr}
+.result .row.total{font-weight:800;font-size:1.1rem}
+.error{color:var(--bad);background:var(--bad-bg);border-radius:8px;padding:8px 12px;margin-top:10px}
+.note{background:var(--gold-soft);border:1px solid var(--gold-500);border-radius:10px;padding:12px 14px;margin-top:14px;font-size:.95rem}
+.note.blue{background:#E0F2FE;border-color:#B6E0F5}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.chip{background:var(--surface-2);border:1px solid var(--line-strong);border-radius:99px;padding:8px 13px;cursor:pointer;min-height:44px;font-size:.92rem;font-family:inherit;color:var(--ink)}
+.chip:hover{border-color:var(--brand)}
+.chip.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.checklist{list-style:none;padding:0}
+.checklist li{padding:10px 0;border-bottom:1px solid var(--line);font-size:.98rem}
+.checklist label{display:flex;gap:10px;align-items:flex-start;font-weight:400;cursor:pointer}
+.checklist input{width:auto;margin-top:6px;accent-color:var(--brand)}
+.checklist li.done{color:var(--muted);text-decoration:line-through}
+.progress{height:10px;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:14px}
+.progress i{display:block;height:100%;background:var(--gold-500);width:0}
+footer{background:var(--navy-950);color:#CFE0F2;padding:28px 0;text-align:center}
+footer a{color:var(--gold)}
+ul{padding-inline-start:20px}
+@media(max-width:560px){.hero{padding:32px 0 40px}nav{width:100%}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap topbar">
+    <a class="brand" href="#top">شؤون الموظفين <span>HR &amp; Personnel</span></a>
+    <nav>
+      <a href="#law">قانون العمل</a>
+      <a href="#leaves">دليل الإجازات</a>
+      <a href="#eos">نهاية الخدمة</a>
+      <a href="#attendance">الحضور والورديات</a>
+      <a href="#ramadan">وجبات رمضان</a>
+      <a href="#docs">ملف الموظف</a>
+    </nav>
+    <button class="btn" id="themeBtn" type="button">🌙 ليلي</button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <h1>شؤون الموظفين <span>— HR &amp; Personnel</span></h1>
+    <p>دليل عملي للموظف وموظف شؤون العاملين في مصر: حقوقك وواجباتك، الإجازات، الحضور والورديات، ونهاية الخدمة — بلغة بسيطة، ومن غير أرقام مخترعة.</p>
+    <div class="cta">
+      <a class="btn gold" href="#leaves">دليل الإجازات ←</a>
+      <a class="btn" href="#eos" style="color:#fff;background:transparent;border-color:#fff">احسب مكافأة نهاية الخدمة</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>5</b><span>أنواع إجازات في الدليل التفاعلي</span></div>
+      <div class="stat"><b>2</b><span>حاسبتان: نهاية الخدمة + وجبات رمضان</span></div>
+      <div class="stat"><b>8</b><span>مستندات في قائمة ملف الموظف</span></div>
+      <div class="stat"><b>0</b><span>جنيه — مجاني، يعمل من المتصفح</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="law">
+  <div class="wrap">
+    <h2>📜 أساسيات قانون العمل المصري</h2>
+    <p class="lead">قانون العمل هو المرجع الذي ينظم العلاقة بين صاحب العمل والموظف: ساعات العمل، الراحة، الإجازات، والأجر. التفاصيل الدقيقة — عدد الساعات والأيام وشروط الاستحقاق — تحددها نصوص القانون الحالي ولوائحه وتعديلاته.</p>
+    <div class="grid cols-2">
+      <div class="card"><h3>🕐 ساعات العمل</h3><p>القانون يحدد حداً أقصى لساعات العمل اليومية والأسبوعية، وفترات راحة أثناء العمل. عدد الساعات المسموح به، وكيفية حساب العمل الإضافي (Overtime)، يختلف حسب طبيعة العمل واللائحة الداخلية للمنشأة — <b>تحقق من آخر تحديث</b> لنص القانون ولائحة شركتك قبل الاعتماد على أي رقم.</p></div>
+      <div class="card"><h3>🗓️ الراحة الأسبوعية</h3><p>للموظف الحق في راحة أسبوعية منتظمة. يوم الراحة وطريقة تعويضه إن اشتغل فيه الموظف تحددها نصوص القانون ولائحة العمل الداخلية — <b>تحقق من آخر تحديث</b>.</p></div>
+      <div class="card"><h3>🏖️ الإجازة السنوية</h3><p>الإجازة السنوية حق للموظف بعد استيفاء شروط الاستحقاق، وتزيد مدتها عادةً مع سنوات الخدمة. عدد الأيام بالضبط وشروط الترحيل أو التعويض عنها تحددها نصوص القانون — <b>تحقق من آخر تحديث</b>، وراجع رصيدك في قسم شؤون العاملين.</p></div>
+      <div class="card"><h3>🤒 الإجازة المرضية</h3><p>إذا مرض الموظف فله الحق في إجازة مرضية وفق تقرير طبي معتمد، ويستمر صرف أجره خلالها حسب ما ينص عليه القانون ولائحة التأمينات. مدة الإجازة المرضية ونسبة الأجر خلالها — <b>تحقق من آخر تحديث</b> لنص القانون.</p></div>
+      <div class="card"><h3>🤰 إجازة الوضع (الأمومة)</h3><p>للموظفة الحق في إجازة وضع مدفوعة الأجر حول موعد الولادة، وفق الشروط المنصوص عليها في القانون. المدة وعدد المرات وشروط الاستحقاق — <b>تحقق من آخر تحديث</b> لنص القانون، وقدّمي الطلب مسبقاً مع التقرير الطبي.</p></div>
+      <div class="card"><h3>⚖️ عقد العمل والتأمينات</h3><p>عقد العمل المكتوب يثبت حقوق الطرفين: المسمى الوظيفي، الأجر، ساعات العمل، والإجازات. والتأمينات الاجتماعية تسجل الموظف وتؤمن له المعاش والتعويضات وفق القانون. احتفظ دائماً بنسخة من عقدك، وتأكد من تسجيلك في التأمينات.</p></div>
+    </div>
+    <div class="note">⚠️ تنبيه مهم: هذه الصفحة شرح عام للمفاهيم، وليست استشارة قانونية ولا بديلاً عن نص القانون. القوانين واللوائح تتغير — <b>تحقق من آخر تحديث</b> لقانون العمل المصري الحالي (آخر تحديث تشريعي معروف: قانون العمل رقم 14 لسنة 2025) ولائحة شركتك الداخلية قبل اتخاذ أي قرار، واسأل قسم شؤون العاملين أو محامياً مختصاً عند الحاجة.</div>
+  </div>
+</section>
+
+<section id="leaves">
+  <div class="wrap">
+    <h2>🗂️ دليل الإجازات التفاعلي</h2>
+    <p class="lead">اختر نوع الإجازة لتعرف لمن تنطبق، وكيف تطلبها، وما المستندات التي تُطلب عادةً. الإرشادات عامة — التفاصيل والمدد حسب قانون العمل ولائحة شركتك.</p>
+    <div class="card">
+      <div class="chips" id="leaveChips" role="group" aria-label="أنواع الإجازات"></div>
+      <div id="leaveOut"></div>
+      <div class="note">💡 قاعدة عامة: قدّم طلب الإجازة مبكراً كلما أمكن، واحتفظ بصورة من الطلب المعتمد، وتأكد من رصيد إجازاتك في شؤون العاملين قبل تقديم الطلب.</div>
+    </div>
+  </div>
+</section>
+
+<section id="eos">
+  <div class="wrap">
+    <h2>🧮 حاسبة مكافأة نهاية الخدمة (End of Service — EOS)</h2>
+    <p class="lead">تقدير استرشادي لمكافأة نهاية الخدمة، بالطريقة الشائعة الاستخدام في الحساب. النتيجة تقدير وليست حكماً قانونياً — المبلغ النهائي يحدده عقدك ولائحة شركتك وقانون العمل والتأمينات.</p>
+    <div class="card">
+      <div class="calc-grid">
+        <div><label for="wageIn">الأجر الشهري (جنيه)</label><input id="wageIn" type="number" min="0" step="1" value="15000" dir="ltr" placeholder="15000"></div>
+        <div><label for="yearsIn">سنوات الخدمة</label><input id="yearsIn" type="number" min="0" step="0.5" value="8" dir="ltr" placeholder="8"></div>
+      </div>
+      <div style="margin-top:14px"><button class="btn primary" type="button" onclick="calcEOS()">احسب المكافأة</button></div>
+      <div id="eosErr"></div>
+      <div class="result" id="eosOut"></div>
+      <div class="note"><b>المعادلة المستخدمة (ظاهرة على الشاشة):</b><br>
+      عن أول 5 سنوات: نصف شهر أجر عن كل سنة = 0.5 × الأجر الشهري × عدد السنوات (حتى 5 سنوات).<br>
+      عن السنوات بعد الخامسة: شهر أجر كامل عن كل سنة = 1 × الأجر الشهري × عدد السنوات بعد السنة الخامسة.<br>
+      <b>المكافأة = (0.5 × الأجر × سنوات أول 5 سنوات) + (1 × الأجر × السنوات بعد الخامسة).</b><br>
+      مثال: أجر 15,000 جنيه وخدمة 8 سنوات = (0.5 × 15,000 × 5) + (1 × 15,000 × 3) = 37,500 + 45,000 = <b>82,500 جنيه</b> (تقدير استرشادي).</div>
+    </div>
+  </div>
+</section>
+
+<section id="attendance">
+  <div class="wrap">
+    <h2>🕒 الحضور والورديات — Attendance &amp; Shifts</h2>
+    <p class="lead">كيف يُسجَّل حضورك، وما الفرق بين الورديات، وكيف يُغلَق الشهر في شؤون العاملين.</p>
+    <div class="grid cols-2">
+      <div class="card"><h3>👆 الحضور بالبصمة (Fingerprint)</h3><p>في كثير من المصانع والشركات يُسجَّل الحضور والانصراف بجهاز البصمة. سجّل بصمتك بنفسك عند الحضور والانصراف، ولا تسجّل لزميلك أبداً. إذا لم يسجّل الجهاز بصمتك، أبلغ شؤون العاملين في نفس اليوم حتى لا يُحتسب غياباً.</p></div>
+      <div class="card"><h3>🔄 دورة الحضور (Attendance Cycle)</h3><p>دورة الحضور هي الفترة التي يُحسب عليها الحضور والغياب والتأخير والعمل الإضافي قبل إقفال الشهر. في بعض أماكن العمل تكون الدورة من يوم 26 إلى يوم 25 من الشهر التالي، وفي أماكن أخرى تكون من أول الشهر لآخره — اسأل شؤون العاملين عن دورة شركتك بالضبط، وتابع كشف حضورك قبل الإقفال.</p></div>
+      <div class="card"><h3>☀️ الوردية النهارية (Day Shift)</h3><p>وردية العمل في النهار، وغالباً تبدأ صباحاً وتنتهي بعد الظهر. فيها يكون معظم العمل الإداري والتعامل مع الإدارات والموردين.</p></div>
+      <div class="card"><h3>🌙 الوردية الليلية (Night Shift)</h3><p>وردية العمل ليلاً، وتبدأ مساءً وتنتهي صباح اليوم التالي أو بعد الظهر. تحتاج تنظيماً للنوم والمواصلات، ويُحسب حضورها وانصرافها بنفس نظام البصمة، مع مراعاة أن تاريخ الانصراف يكون في اليوم التالي لتاريخ الحضور.</p></div>
+      <div class="card"><h3>📋 إقفال الشهر (Month-End Closing)</h3><p>في نهاية كل دورة حضور يجمع قسم شؤون العاملين كشوف الحضور والغياب والتأخير والإجازات والعمل الإضافي، ويراجعها مع رؤساء الأقسام، ثم يرسلها للحسابات لصرف المرتبات. راجع كشفك قبل الإقفال: أي خطأ في الحضور أو الإجازة أسهل تصحيحه قبل الإقفال منه بعده.</p></div>
+      <div class="card"><h3>⏰ التأخير والغياب</h3><p>التأخير والغياب من غير إذن مسبق أو عذر مقبول يؤثر على المرتب والتقييم، وقد يصل إلى جزاءات حسب لائحة الجزاءات المعتمدة في المنشأة. إذا تأخرت أو غبت لظرف طارئ، أبلغ مديرك وشؤون العاملين في أقرب وقت، وقدّم ما يثبت العذر إن وُجد.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="ramadan">
+  <div class="wrap">
+    <h2>🌙 وجبات رمضان — من شغلنا اليومي في شؤون العاملين</h2>
+    <p class="lead">في رمضان تقدّم الشركة وجبات إفطار لعمال الوردية الثانية فقط، مع عصير واحد لكل عامل، طوال الشهر كله. ومهمة شؤون العاملين كل يوم: جمع عدد الحاضرين من الوردية الثانية، وتجهيز الأوراق (الكشوف) الخاصة بالوجبات.</p>
+    <div class="grid cols-2">
+      <div class="card">
+        <h3>كيف تسير الأمور كل يوم؟</h3>
+        <ul>
+          <li>في رمضان تُقدَّم الوجبات <b>لعمال الوردية الثانية فقط</b> — وليس لكل الورديات.</li>
+          <li>لكل عامل حاضر: <b>وجبة واحدة + عصير واحد</b>.</li>
+          <li>الوجبات طوال <b>الشهر كله</b>، يوماً بيوم.</li>
+          <li>شؤون العاملين تجمع <b>عدد الحاضرين اليومي</b> من الوردية الثانية.</li>
+          <li>ثم تجهز <b>الأوراق والكشوف</b> اليومية الخاصة بالوجبات والعصائر.</li>
+          <li>المواصلات في الشركة على حساب الشركة لكل الموظفين — لكن الوجبات في رمضان للوردية الثانية فقط.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>🧮 أداة عدّ الوجبات اليومية</h3>
+        <label for="ramCount">عدد الحاضرين من الوردية الثانية اليوم</label>
+        <input id="ramCount" type="number" min="0" step="1" value="0" dir="ltr" placeholder="مثال: 40">
+        <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn primary" type="button" onclick="calcRamadan()">احسب اليوم</button>
+          <button class="btn" type="button" onclick="addRamadanDay()">أضف إلى إجمالي الشهر</button>
+          <button class="btn" type="button" onclick="resetRamadan()">تصفير الشهر</button>
+        </div>
+        <div id="ramErr"></div>
+        <div class="result" id="ramOut"></div>
+        <div class="result" id="ramTotal"></div>
+        <p style="margin-top:10px;font-size:.92rem;color:var(--muted)">القاعدة: وجبة واحدة + عصير واحد لكل حاضر. الإجمالي الشهري محفوظ في متصفحك فقط (localStorage)، ولا يُرسل لأي مكان.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="docs">
+  <div class="wrap">
+    <h2>📁 ملف الموظف — Employee File</h2>
+    <p class="lead">قائمة بما يحتويه ملف الموظف عادةً. علّم على ما هو جاهز في ملفك، وستُحفظ علاماتك في متصفحك فقط.</p>
+    <div class="card">
+      <div class="progress"><i id="docBar"></i></div>
+      <p id="docCount" style="font-weight:700;margin-bottom:10px"></p>
+      <ul class="checklist" id="docList"></ul>
+      <div class="note">💡 احتفظ بنسخ من كل مستنداتك لنفسك، وتأكد أن بياناتك في الملف مطابقة لبيانات بطاقتك وعقدك، وأبلغ شؤون العاملين فوراً بأي تغيير (عنوان، رقم هاتف، حالة اجتماعية).</div>
+    </div>
+  </div>
+</section>
+
+<section id="apps">
+  <div class="wrap">
+    <h2>🔗 جرّب تطبيق شؤون الموظفين</h2>
+    <p class="lead">نسخة تطبيق تفاعلية من هذا الدليل — شؤون العاملين، المرتبات، وقانون العمل — جرّبها من المتصفح مباشرة.</p>
+    <div class="grid cols-2">
+      <div class="card"><h3>تطبيق HR — HR Application</h3><p>تطبيق شؤون العاملين: بيانات الموظفين، الحضور، الإجازات، والمرتبات — نسخة تجريبية تعمل من المتصفح.</p><p><a class="btn primary" href="https://amrmahdey3-dotcom.github.io/apps/hr-application.html">افتح تطبيق HR ←</a></p></div>
+      <div class="card"><h3>بوابة التطبيقات — Amr Mahdey Apps</h3><p>كل التطبيقات: NetTools و Job Hunt Hub وتطبيق HR وباني السيرة الذاتية — من مكان واحد.</p><p><a class="btn primary" href="https://amrmahdey3-dotcom.github.io/apps/">افتح البوابة ←</a></p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>Developed by Amr Mahdey</b></p>
+    <p>شؤون الموظفين — HR &amp; Personnel — دليل مجاني، يعمل من المتصفح، من غير سيرفر ولا اشتراك.</p>
+    <p><a href="https://amrmahdey3-dotcom.github.io/apps/">amrmahdey3-dotcom.github.io/apps</a> · <a href="https://www.linkedin.com/in/amr-osama-mahdey-029868418">LinkedIn</a> · <a href="https://github.com/amrmahdey3-dotcom/it-support-portfolio">GitHub</a></p>
+  </div>
+</footer>
+
+<script>
+"use strict";
+/* ---------- pure logic (testable, no DOM dependency) ---------- */
+function eosCalc(wage, years){
+  var first = Math.min(years, 5);
+  var after = Math.max(0, years - 5);
+  var firstPart = 0.5 * wage * first;
+  var afterPart = 1 * wage * after;
+  return {firstYears: first, afterYears: after, firstPart: firstPart, afterPart: afterPart, total: firstPart + afterPart};
+}
+function ramadanCalc(count){
+  var n = Math.max(0, Math.floor(count));
+  return {meals: n, juices: n, totalItems: 2 * n};
+}
+
+/* ---------- theme ---------- */
+var root = document.documentElement;
+document.getElementById('themeBtn').addEventListener('click', function(){
+  var dark = root.getAttribute('data-theme') === 'dark';
+  root.setAttribute('data-theme', dark ? 'light' : 'dark');
+  document.getElementById('themeBtn').textContent = dark ? '🌙 ليلي' : '☀️ نهاري';
+  try{ localStorage.setItem('hr-theme', dark ? 'light' : 'dark'); }catch(e){}
+});
+try{ if(localStorage.getItem('hr-theme') === 'dark'){ root.setAttribute('data-theme','dark'); document.getElementById('themeBtn').textContent = '☀️ نهاري'; } }catch(e){}
+
+/* ---------- leave guide ---------- */
+var LEAVES = {
+  annual: {label: 'إجازة سنوية (Annual Leave)', who: 'كل موظف استوفى شروط الاستحقاق حسب قانون العمل ولائحة الشركة، ويزيد رصيدها عادةً مع سنوات الخدمة.', how: 'قدّم طلب إجازة مسبقاً (نموذج الإجازة) لمديرك المباشر، ثم اعتمده من شؤون العاملين، وتأكد من رصيدك قبل تقديم الطلب. عدد الأيام وشروط الترحيل — تحقق من آخر تحديث لنص القانون.', docs: 'نموذج طلب الإجازة معتمداً من المدير المباشر — وفي بعض الشركات: إثبات بديل يقوم بعملك أثناء غيابك.'},
+  sick: {label: 'إجازة مرضية (Sick Leave)', who: 'أي موظف مرض ولا يستطيع العمل، وفق تقرير طبي معتمد.', how: 'أبلغ مديرك وشؤون العاملين بأسرع وقت ممكن، وقدّم التقرير الطبي، والتزم بمدة الإجازة المحددة في التقرير. نسبة الأجر خلالها ومدتها — تحقق من آخر تحديث لنص القانون.', docs: 'تقرير طبي معتمد من جهة طبية مختصة (وفي بعض الحالات: تقرير التأمين الصحي) + نموذج طلب الإجازة.'},
+  emergency: {label: 'إجازة طارئة (Emergency Leave)', who: 'أي موظف يواجه ظرفاً عاجلاً غير متوقع (ظرف عائلي أو طارئ) يمنعه من الحضور.', how: 'أبلغ مديرك فوراً بالهاتف أو بأي وسيلة متاحة، ثم قدّم طلب الإجازة كتابةً عند عودتك، مع توضيح الظرف. تُخصم عادةً من رصيد الإجازة السنوية أو تُعامل حسب لائحة الشركة — اسأل شؤون العاملين.', docs: 'طلب إجازة مكتوب بعد العودة + ما يثبت الظرف الطارئ إن وُجد (حسب طبيعة الظرف).'},
+  maternity: {label: 'إجازة وضع (Maternity Leave)', who: 'الموظفة الحامل، وفق الشروط المنصوص عليها في قانون العمل.', how: 'قدّمي الطلب مسبقاً قبل الموعد المتوقع للولادة، مع التقرير الطبي، وأبلغي شؤون العاملين بموعد العودة المتوقع. المدة وعدد المرات وشروط الاستحقاق — تحقق من آخر تحديث لنص القانون.', docs: 'تقرير طبي يثبت الحمل وموعد الولادة المتوقع + شهادة ميلاد الطفل بعد الولادة + نموذج طلب الإجازة.'},
+  unpaid: {label: 'إجازة بدون أجر (Unpaid Leave)', who: 'أي موظف نفد رصيده من الإجازات المدفوعة، أو لديه ظرف خاص يحتاج غياباً أطول، وبموافقة الإدارة.', how: 'قدّم طلباً مكتوباً يوضح السبب والمدة المطلوبة، ويحتاج موافقة المدير المباشر وشؤون العاملين (والإدارة في المدد الطويلة). انتبه: الإجازة بدون أجر تؤثر على الأجر، وقد تؤثر على التأمينات والاستحقاقات — اسأل شؤون العاملين عن الأثر قبل التقديم.', docs: 'طلب مكتوب بالسبب والمدة + موافقة المدير المباشر وشؤون العاملين + ما يثبت السبب إن وُجد.'}
+};
+var leaveKeys = Object.keys(LEAVES);
+var currentLeave = 'annual';
+function renderLeaveChips(){
+  document.getElementById('leaveChips').innerHTML = leaveKeys.map(function(k){
+    return '<button type="button" class="chip' + (k === currentLeave ? ' on' : '') + '" onclick="showLeave(\'' + k + '\')">' + LEAVES[k].label + '</button>';
+  }).join('');
+}
+function showLeave(k){
+  currentLeave = k;
+  renderLeaveChips();
+  var L = LEAVES[k];
+  document.getElementById('leaveOut').innerHTML =
+    '<h3 style="margin-top:14px">' + L.label + '</h3>' +
+    '<table style="margin-top:10px"><tr><th style="width:140px">لمن تنطبق؟</th><td>' + L.who + '</td></tr>' +
+    '<tr><th>كيف تطلبها؟</th><td>' + L.how + '</td></tr>' +
+    '<tr><th>المستندات المطلوبة عادةً</th><td>' + L.docs + '</td></tr></table>';
+}
+renderLeaveChips();
+showLeave('annual');
+
+/* ---------- EOS calculator ---------- */
+function fmt(n){ return n.toLocaleString('en-US'); }
+function calcEOS(){
+  var err = document.getElementById('eosErr'), out = document.getElementById('eosOut');
+  err.innerHTML = ''; out.innerHTML = '';
+  var wage = parseFloat(document.getElementById('wageIn').value);
+  var years = parseFloat(document.getElementById('yearsIn').value);
+  if(isNaN(wage) || wage <= 0){ err.innerHTML = '<div class="error">اكتب أجراً شهرياً صحيحاً أكبر من صفر.</div>'; return; }
+  if(isNaN(years) || years < 0){ err.innerHTML = '<div class="error">اكتب عدد سنوات خدمة صحيحاً (صفر أو أكثر).</div>'; return; }
+  var r = eosCalc(wage, years);
+  out.innerHTML =
+    '<div class="row"><span>عن أول 5 سنوات (' + r.firstYears + ' سنة × نصف شهر)</span><b>' + fmt(r.firstPart) + ' جنيه</b></div>' +
+    '<div class="row"><span>عن السنوات بعد الخامسة (' + r.afterYears + ' سنة × شهر كامل)</span><b>' + fmt(r.afterPart) + ' جنيه</b></div>' +
+    '<div class="row total"><span>المكافأة التقديرية الإجمالية</span><b>' + fmt(r.total) + ' جنيه</b></div>' +
+    '<div class="note">هذا تقدير استرشادي بالطريقة الموضحة أعلاه، وليس حكماً قانونياً. المبلغ النهائي يحدده عقدك ولائحة شركتك وقانون العمل والتأمينات — راجع شؤون العاملين قبل الاعتماد عليه.</div>';
+}
+calcEOS();
+
+/* ---------- Ramadan headcount ---------- */
+var RAM_KEY = 'hr-ramadan-total-v1';
+function loadRamadan(){
+  try{ var v = JSON.parse(localStorage.getItem(RAM_KEY) || 'null'); return v || {days:0, meals:0, juices:0}; }catch(e){ return {days:0, meals:0, juices:0}; }
+}
+function saveRamadan(t){ try{ localStorage.setItem(RAM_KEY, JSON.stringify(t)); }catch(e){} }
+function renderRamadanTotal(){
+  var t = loadRamadan();
+  document.getElementById('ramTotal').innerHTML =
+    '<div class="row"><span>أيام مسجلة في الشهر</span><b>' + t.days + '</b></div>' +
+    '<div class="row"><span>إجمالي الوجبات في الشهر</span><b>' + t.meals + '</b></div>' +
+    '<div class="row"><span>إجمالي العصائر في الشهر</span><b>' + t.juices + '</b></div>';
+}
+function calcRamadan(){
+  var err = document.getElementById('ramErr'), out = document.getElementById('ramOut');
+  err.innerHTML = ''; out.innerHTML = '';
+  var v = document.getElementById('ramCount').value;
+  var count = parseInt(v, 10);
+  if(isNaN(count) || count < 0){ err.innerHTML = '<div class="error">اكتب عدداً صحيحاً للحاضرين (صفر أو أكثر).</div>'; return; }
+  var r = ramadanCalc(count);
+  out.innerHTML =
+    '<div class="row"><span>الحاضرون من الوردية الثانية اليوم</span><b>' + count + '</b></div>' +
+    '<div class="row"><span>الوجبات المطلوبة اليوم (1 لكل حاضر)</span><b>' + r.meals + '</b></div>' +
+    '<div class="row"><span>العصائر المطلوبة اليوم (1 لكل حاضر)</span><b>' + r.juices + '</b></div>';
+  return r;
+}
+function addRamadanDay(){
+  var r = calcRamadan();
+  if(!r) return;
+  var t = loadRamadan();
+  t.days += 1; t.meals += r.meals; t.juices += r.juices;
+  saveRamadan(t);
+  renderRamadanTotal();
+}
+function resetRamadan(){
+  if(!confirm('تصفير إجمالي الشهر؟ سيتم مسح كل الأيام المسجلة.')) return;
+  saveRamadan({days:0, meals:0, juices:0});
+  renderRamadanTotal();
+}
+renderRamadanTotal();
+
+/* ---------- documents checklist ---------- */
+var DOCS = [
+  'عقد العمل (موقّع من الطرفين)',
+  'صورة بطاقة الرقم القومي (سارية)',
+  'شهادة الميلاد',
+  'المؤهل الدراسي (وشهادات الدورات إن وجدت)',
+  'شهادة التأمينات الاجتماعية / رقم التأمين',
+  'صحيفة الحالة الجنائية (الفيش) إن طُلبت',
+  'شهادة الموقف من التجنيد (للذكور)',
+  'الكشف الطبي / شهادة اللياقة الصحية إن طُلبت'
+];
+var DOC_KEY = 'hr-docs-v1';
+function loadDocs(){
+  try{ var v = JSON.parse(localStorage.getItem(DOC_KEY) || 'null'); return Array.isArray(v) ? v : DOCS.map(function(){ return false; }); }catch(e){ return DOCS.map(function(){ return false; }); }
+}
+function renderDocs(){
+  var state = loadDocs();
+  var done = state.filter(Boolean).length;
+  document.getElementById('docBar').style.width = (done / DOCS.length * 100) + '%';
+  document.getElementById('docCount').textContent = 'مكتمل: ' + done + ' من ' + DOCS.length + ' مستنداً';
+  document.getElementById('docList').innerHTML = DOCS.map(function(d, i){
+    return '<li class="' + (state[i] ? 'done' : '') + '"><label><input type="checkbox" data-i="' + i + '"' + (state[i] ? ' checked' : '') + '> ' + d + '</label></li>';
+  }).join('');
+  document.querySelectorAll('#docList input').forEach(function(cb){
+    cb.addEventListener('change', function(){
+      var s = loadDocs();
+      s[parseInt(cb.getAttribute('data-i'), 10)] = cb.checked;
+      try{ localStorage.setItem(DOC_KEY, JSON.stringify(s)); }catch(e){}
+      renderDocs();
+    });
+  });
+}
+renderDocs();
+</script>
+</body>
+</html>
