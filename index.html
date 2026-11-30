@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>شؤون الموظفين — HR &amp; Personnel | Amr Mahdey</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230A1B33'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='%23FFD666' font-family='sans-serif' font-weight='bold'%3E%D9%85%3C/text%3E%3C/svg%3E">
 <meta name="description" content="دليل عملي لشؤون الموظفين في مصر: أساسيات قانون العمل، دليل الإجازات، حاسبة مكافأة نهاية الخدمة، الحضور والورديات، وجبات رمضان، وملف الموظف.">
 <style>
 :root{
@@ -52,6 +53,8 @@ h3{margin-bottom:4px}
 .grid.cols-3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
 .tag{display:inline-block;background:var(--gold-soft);color:var(--gold-text);border-radius:20px;padding:2px 10px;font-size:.8rem;font-weight:700}
 table{width:100%;border-collapse:collapse;font-size:.95rem}
+#mealsTable,#busList,#leaveOut{overflow-x:auto}
+#mealsTable table,#busList table{min-width:420px}
 th,td{border:1px solid var(--line);padding:8px 10px;text-align:start;vertical-align:top}
 th{background:var(--surface-2)}
 input,select{width:100%;padding:10px;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--ink);font-family:inherit;font-size:1rem}
@@ -80,6 +83,149 @@ footer{background:var(--navy-950);color:#CFE0F2;padding:28px 0;text-align:center
 footer a{color:var(--gold)}
 ul{padding-inline-start:20px}
 @media(max-width:560px){.hero{padding:32px 0 40px}nav{width:100%}section{scroll-margin-top:210px}}
+/* AMUI:START — Amr Mahdey UI shared snippet v1 (extracted 2026-11-30)
+   Source: ~/workspace/apps/template/amr-mahdey-ui.css v7.0 (round 31 / publish 19).
+   Contains ONLY what is provably shared across the apps:
+   (1) the v5 extension tokens (section A) — byte-identical in all 5 app files;
+   (2) the RTL-hardening rules (section D, round 31) + the one [dir="rtl"] rule
+       from section C (switch knob direction).
+   DELIBERATELY EXCLUDED:
+   - Base palette / type / spacing tokens (:root light + body.dark) — drift-audit §B:
+     CV Builder's values differ; unifying them now would change its pixels.
+   - The icon registry (section B, 64 --ic-* data-URI vars) — provably shared in the
+     apps, but the sites use their own inline SVG icons; registry lives at
+     ~/workspace/apps/template/icons.json if a site agent needs it.
+   - Section C shared rules (buttons, cards, modals, toasts, grids) — they reference
+     per-app tokens (--brand, --surface, --line, ...) whose values differ per app.
+   - Self-hosted @font-face rules — the sites do not share the apps' fonts/ layout.
+   Usage: paste this whole block between the AMUI:START / AMUI:END markers in a
+   site's <style>. All RTL rules are scoped to [dir="rtl"], so LTR renders are
+   unaffected. */
+/* ---- A. Extended tokens (v5, byte-identical in all 5 app files) ---- */
+:root{--sp-7:28px;--sp-10:40px;--sp-12:48px;--sp-16:64px;--fs-xs:11px;--fs-h3:15px;--fs-lead:17px;--z-nav:20;--z-modal:100;--z-toast:120;--focus-ring:0 0 0 3px rgba(14,165,233,.35);--ease:.15s ease;--container:1080px;--container-wide:1200px;--container-xl:1280px}
+/* ---- C. (one rule) RTL switch knob — from section C, line 150 ---- */
+[dir="rtl"] .r28-switch input:checked+.track::after{transform:translateX(-20px)}
+/* ---- D. RTL hardening (v7, round 31) ----
+   Every rule here is scoped to [dir="rtl"] (or to opt-in utility
+   classes no element uses yet), so LTR renders are pixel-identical
+   to v6. Verified on /tmp copies: LTR screenshots before/after are
+   identical (see template/rtl-audit.md §5). What the shared source
+   CANNOT fix — per-app selectors that outrank these rules, inline
+   styles, and JS-rendered markup — is listed per file in the audit
+   as exact fixes for the file agents. */
+
+/* D.0 Safe-area insets are PHYSICAL screen edges: in RTL the
+   inline-start edge is the physical right edge, so it must take
+   the right inset (and vice versa). LTR keeps the v6 values. */
+[dir="rtl"] main{padding-inline-start:max(16px,env(safe-area-inset-right,0px));padding-inline-end:max(16px,env(safe-area-inset-left,0px))}
+
+/* D.1 Directional icons flip; symmetric icons never do. Mark an
+   icon directional in markup: class="ic ic--dir", class="flip-rtl",
+   or svg[data-dir="flip"]. Applies to arrows, chevrons, send,
+   undo/redo, forward/back, external-link arrows. (The portal's
+   .open-link arrow already flips per-app; this is the shared rule
+   for the other four files.) */
+[dir="rtl"] .ic--dir,[dir="rtl"] .flip-rtl,[dir="rtl"] svg[data-dir="flip"]{transform:scaleX(-1)}
+
+/* D.2 Nav / tab fade edges mirror in RTL. (NetTools, Hub and HR
+   already carry this per-app; the shared rule covers the portal
+   and CV Builder navs too.) */
+[dir="rtl"] nav,[dir="rtl"] .tabs,[dir="rtl"] .tab-nav,[dir="rtl"] .nav-scroll{-webkit-mask-image:linear-gradient(to left,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(to left,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
+
+/* D.3 Tables: cell text follows the reading direction. This beats
+   per-app `th,td{text-align:left}` on specificity, and the injected
+   region sits after the per-app rules, so it wins ties too.
+   Cells that must stay put (mono results, numbers) keep their own
+   rule — see the per-file fixes in rtl-audit.md. */
+[dir="rtl"] th,[dir="rtl"] td{text-align:start}
+
+/* D.4 Forms: fields and labels read from the inline-start side.
+   Latin-only fields NEVER flip — the type-specific rules below
+   beat the generic rule on specificity. */
+[dir="rtl"] input,[dir="rtl"] select,[dir="rtl"] textarea{text-align:start}
+[dir="rtl"] input::placeholder,[dir="rtl"] textarea::placeholder{text-align:start}
+[dir="rtl"] label{text-align:start}
+[dir="rtl"] input[type="email"],[dir="rtl"] input[type="tel"],[dir="rtl"] input[type="url"],[dir="rtl"] input[type="number"],[dir="rtl"] input[type="password"],[dir="rtl"] input.ltr,[dir="rtl"] select.ltr,[dir="rtl"] textarea.ltr{direction:ltr;text-align:left}
+
+/* D.5 Bidi isolation: numbers, Latin terms, code and keyboard hints
+   inside RTL sentences must not leak direction into neighbours.
+   Wrap them in <bdi>, a dir="ltr" span, .ltr, or .bidi-num.
+   .ltr is free to use in any file; nothing uses it yet, so LTR
+   renders cannot change. */
+.ltr{direction:ltr;unicode-bidi:isolate}
+.bidi-num{unicode-bidi:isolate}
+[dir="rtl"] code,[dir="rtl"] pre,[dir="rtl"] kbd,[dir="rtl"] .mono,[dir="rtl"] .r28-kbd{direction:ltr;unicode-bidi:isolate}
+[dir="rtl"] .r28-chip,[dir="rtl"] .r28-alert{unicode-bidi:isolate}
+
+/* D.6 Progress fill grows from the inline-start edge in RTL (the
+   block already aligns there by the over-constrained-margin rule);
+   only the gradient direction needs mirroring so the brand colour
+   stays at the leading edge. */
+[dir="rtl"] .r28-progress>i{background:linear-gradient(270deg,var(--brand),var(--accent))}
+
+/* D.7 Language switch cleanliness: the switch sets
+   documentElement.dir (ar -> rtl, else ltr) AND .lang. A page that
+   flips its strings without flipping dir is broken by definition —
+   never add a rule that hides [dir] dependence. The language menu
+   itself is anchored with inset-inline-end:0 in four files; CV
+   Builder's right:0 menu is a per-file fix (see rtl-audit.md). */
+[dir="rtl"] .lang-menu [role="menuitemradio"]{text-align:start}
+/* AMUI:END */
+.amui-xnav{background:linear-gradient(135deg,var(--navy-900,#10233F),var(--navy-950,#0A1B33));color:#fff;position:static !important;z-index:20;border-bottom:1px solid rgba(255,214,102,.35)}
+.amui-xnav-row{display:flex;align-items:center;gap:2px;max-width:1080px;margin:0 auto;padding:6px 12px;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+.amui-xnav-row::-webkit-scrollbar{display:none}
+.amui-xnav-brand{font-weight:800;font-size:.95rem;color:#fff;text-decoration:none;padding:6px 10px;flex:none}
+.amui-xnav-brand span{color:var(--gold,#FFD666)}
+.amui-xnav-row a.amui-xlink{color:var(--gold,#FFD666);text-decoration:none;padding:6px 9px;border-radius:8px;font-size:.88rem;flex:none}
+.amui-xnav-row a.amui-xlink:hover{background:rgba(255,255,255,.12);color:#fff;text-decoration:none}
+.amui-xnav-row a.amui-xlink[aria-current="page"]{background:rgba(255,214,102,.18);color:#fff;font-weight:700}
+.amui-xnav-sep{color:rgba(255,255,255,.35);flex:none;padding:0 2px}
+.amui-xfoot{background:linear-gradient(135deg,var(--navy-900,#10233F),var(--navy-950,#0A1B33));color:#CFE0F2;margin-top:32px}
+.amui-xfoot-inner{max-width:1080px;margin:0 auto;padding:20px 16px 24px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between}
+.amui-xfoot-links{display:flex;flex-wrap:wrap;gap:6px 16px}
+.amui-xfoot a{color:var(--gold,#FFD666);text-decoration:none;font-size:.92rem}
+.amui-xfoot a:hover{color:#fff;text-decoration:underline}
+.amui-xfoot-credit{font-size:.9rem;color:#CFE0F2}
+.amui-xfoot-credit b{color:#fff}
+@media print{body.meals-print header,body.meals-print .amui-xnav,body.meals-print .amui-xfoot,body.meals-print footer,body.meals-print .hero{display:none!important}body.meals-print section{display:none!important}body.meals-print section#ramadan{display:block!important}}
+
+/* Amr Stats — anonymous visit counter dashboard */
+.amr-stats-section{padding:28px 0}
+.amr-stats{background:var(--surface,#FFFFFF);border:1px solid var(--line,#DBE2EA);border-radius:14px;padding:20px;box-shadow:0 2px 10px rgba(10,27,51,.06)}
+.amr-stats-title{font-size:1.25rem;margin-bottom:14px;color:var(--ink,#17222E)}
+.amr-stats-title::after{content:"";display:block;width:56px;height:3px;background:var(--gold,#FFD666);border-radius:2px;margin-top:6px}
+.amr-stats-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:14px}
+.amr-stats-card{background:var(--surface-2,#F5F8FB);border:1px solid var(--line,#DBE2EA);border-radius:12px;padding:14px;text-align:center}
+.amr-stats-num{font-size:1.6rem;font-weight:800;color:var(--brand,#1F4E8C);line-height:1.2}
+.amr-stats-lbl{font-size:.88rem;color:var(--muted,#5B6B7C);margin-top:2px}
+.amr-stats h4{font-size:1rem;margin:14px 0 6px;color:var(--ink,#17222E)}
+.amr-stats-regions{list-style:none}
+.amr-stats-regions li{display:flex;justify-content:space-between;gap:12px;padding:8px 2px;border-bottom:1px dashed var(--line,#DBE2EA);font-size:.95rem}
+.amr-stats-regions li:last-child{border-bottom:0}
+.amr-stats-regions b{color:var(--brand,#1F4E8C);white-space:nowrap}
+.amr-stats-note{font-size:.88rem;color:var(--muted,#5B6B7C);margin:10px 0}
+.amr-stats-age{font-size:.88rem;color:var(--muted,#5B6B7C);background:var(--gold-soft,#FEF3C7);border:1px solid var(--line,#DBE2EA);border-radius:10px;padding:10px 12px;margin-top:12px}
+.amr-stats-refresh{border:1px solid var(--gold-500,#E9B949);background:var(--gold,#FFD666);color:#1A1405;border-radius:10px;padding:8px 14px;cursor:pointer;font-size:.9rem;font-family:inherit;font-weight:700;margin-top:6px}
+.amr-stats-refresh:hover{filter:brightness(.97)}
+.amr-stats-empty{color:var(--muted,#5B6B7C);font-size:.92rem}
+.amr-stats-cloud{margin-top:6px}
+html[data-theme="dark"] .amr-stats{box-shadow:0 2px 12px rgba(0,0,0,.35)}
+html[data-theme="dark"] .amr-stats-age{color:var(--gold-text,#FFD666)}
+/* Amr Stats v2 — mockup layout: chart, region bars, age bars */
+.amr-stats-chart{display:flex;align-items:flex-end;gap:8px;height:120px;padding:10px 4px 0;border-bottom:1px solid var(--line,#DBE2EA)}
+.amr-stats-chart-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+.amr-stats-chart-val{font-size:.8rem;font-weight:700;color:var(--brand,#1F4E8C)}
+.amr-stats-chart-bar{display:block;width:100%;max-width:34px;background:linear-gradient(180deg,var(--gold,#FFD666),var(--gold-500,#E9B949));border-radius:6px 6px 0 0}
+.amr-stats-chart-lbl{font-size:.72rem;color:var(--muted,#5B6B7C)}
+.amr-stats-bars,.amr-stats-agebars{list-style:none;margin:0;padding:0}
+.amr-stats-bars li,.amr-stats-agebars li{display:flex;align-items:center;gap:10px;padding:7px 2px;border-bottom:1px dashed var(--line,#DBE2EA);font-size:.95rem}
+.amr-stats-bars li:last-child,.amr-stats-agebars li:last-child{border-bottom:0}
+.amr-stats-bars b,.amr-stats-agebars b{color:var(--brand,#1F4E8C);white-space:nowrap}
+.amr-stats-bar-lbl{flex:0 0 110px;font-size:.9rem}
+.amr-stats-bar-track{flex:1;height:10px;background:var(--surface-2,#F5F8FB);border:1px solid var(--line,#DBE2EA);border-radius:6px;overflow:hidden}
+.amr-stats-bar-fill{display:block;height:100%;background:linear-gradient(90deg,var(--brand,#1F4E8C),var(--gold-500,#E9B949))}
+.amr-stats-daysline{font-size:.92rem;color:var(--muted,#5B6B7C);margin:0 0 10px}
+.amr-stats-sub{font-size:.82rem;color:var(--muted,#5B6B7C);font-weight:400}
 </style>
 </head>
 <body>
@@ -90,13 +236,31 @@ ul{padding-inline-start:20px}
       <a href="#law">قانون العمل</a>
       <a href="#leaves">دليل الإجازات</a>
       <a href="#eos">نهاية الخدمة</a>
-      <a href="#attendance">الحضور والورديات</a>
       <a href="#ramadan">وجبات رمضان</a>
+      <a href="#attendance">الحضور والورديات</a>
+      <a href="#insurance">التأمينات</a>
+      <a href="#contract">العقد والتأديب</a>
+      <a href="#buslines">خطوط الباصات</a>
       <a href="#docs">ملف الموظف</a>
     </nav>
     <button class="btn" id="themeBtn" type="button">🌙 ليلي</button>
   </div>
 </header>
+<!-- Compact cross-links header row. On the CURRENT site's link, add aria-current="page". -->
+<nav class="amui-xnav" aria-label="مواقع عمرو مهدي">
+  <div class="amui-xnav-row">
+    <a class="amui-xnav-brand" href="https://amrmahdey3-dotcom.github.io/apps/">عمرو مهدي <span>• تطبيقات</span></a>
+    <span class="amui-xnav-sep" aria-hidden="true">|</span>
+    <a class="amui-xlink" href="https://amrmahdey3-dotcom.github.io/ccna-learn/">تعلم CCNA</a>
+    <a class="amui-xlink" href="https://amrmahdey3-dotcom.github.io/cv-builder-site/">باني السيرة الذاتية</a>
+    <a class="amui-xlink" href="https://amrmahdey3-dotcom.github.io/job-search/">البحث عن شغل</a>
+    <a class="amui-xlink" href="https://amrmahdey3-dotcom.github.io/hr-personnel/" aria-current="page">شؤون الموظفين</a>
+    <a class="amui-xlink" href="https://amrmahdey3-dotcom.github.io/free-tools/">أدوات مجانية</a>
+    <a class="amui-xlink" href="https://amrmahdey3-dotcom.github.io/personal-portfolio/">الملف الشخصي</a>
+    <a class="amui-xlink" href="https://amrmahdey3-dotcom.github.io/apps-store/">متجر التطبيقات</a>
+    <a class="amui-xlink" href="https://amrmahdey3-dotcom.github.io/English-Learn/">تعلم الإنجليزية</a>
+  </div>
+</nav>
 
 <main id="top">
 <section class="hero">
@@ -108,9 +272,9 @@ ul{padding-inline-start:20px}
       <a class="btn" href="#eos" style="color:#fff;background:transparent;border-color:#fff">احسب مكافأة نهاية الخدمة</a>
     </div>
     <div class="stats">
-      <div class="stat"><b>5</b><span>أنواع إجازات في الدليل التفاعلي</span></div>
+      <div class="stat"><b>8</b><span>أنواع إجازات في الدليل التفاعلي</span></div>
       <div class="stat"><b>2</b><span>حاسبتان: نهاية الخدمة + وجبات رمضان</span></div>
-      <div class="stat"><b>8</b><span>مستندات في قائمة ملف الموظف</span></div>
+      <div class="stat"><b>12</b><span>مستنداً في قائمة ملف الموظف</span></div>
       <div class="stat"><b>0</b><span>جنيه — مجاني، يعمل من المتصفح</span></div>
     </div>
   </div>
@@ -119,23 +283,26 @@ ul{padding-inline-start:20px}
 <section id="law">
   <div class="wrap">
     <h2>📜 أساسيات قانون العمل المصري</h2>
-    <p class="lead">قانون العمل هو المرجع الذي ينظم العلاقة بين صاحب العمل والموظف: ساعات العمل، الراحة، الإجازات، والأجر. التفاصيل الدقيقة — عدد الساعات والأيام وشروط الاستحقاق — تحددها نصوص القانون الحالي ولوائحه وتعديلاته.</p>
+    <p class="lead">قانون العمل هو المرجع الذي ينظم العلاقة بين صاحب العمل والموظف: ساعات العمل، الراحة، الإجازات، والأجر. الأرقام أدناه من نص قانون العمل رقم 14 لسنة 2025 (سارٍ من 1 سبتمبر 2025) وقانون التأمينات الاجتماعية رقم 148 لسنة 2019.</p>
     <div class="grid cols-2">
-      <div class="card"><h3>🕐 ساعات العمل</h3><p>القانون يحدد حداً أقصى لساعات العمل اليومية والأسبوعية، وفترات راحة أثناء العمل. عدد الساعات المسموح به، وكيفية حساب العمل الإضافي (Overtime)، يختلف حسب طبيعة العمل واللائحة الداخلية للمنشأة — <b>تحقق من آخر تحديث</b> لنص القانون ولائحة شركتك قبل الاعتماد على أي رقم.</p></div>
-      <div class="card"><h3>🗓️ الراحة الأسبوعية</h3><p>للموظف الحق في راحة أسبوعية منتظمة. يوم الراحة وطريقة تعويضه إن اشتغل فيه الموظف تحددها نصوص القانون ولائحة العمل الداخلية — <b>تحقق من آخر تحديث</b>.</p></div>
-      <div class="card"><h3>🏖️ الإجازة السنوية</h3><p>الإجازة السنوية حق للموظف بعد استيفاء شروط الاستحقاق، وتزيد مدتها عادةً مع سنوات الخدمة. عدد الأيام بالضبط وشروط الترحيل أو التعويض عنها تحددها نصوص القانون — <b>تحقق من آخر تحديث</b>، وراجع رصيدك في قسم شؤون العاملين.</p></div>
-      <div class="card"><h3>🤒 الإجازة المرضية</h3><p>إذا مرض الموظف فله الحق في إجازة مرضية وفق تقرير طبي معتمد، ويستمر صرف أجره خلالها حسب ما ينص عليه القانون ولائحة التأمينات. مدة الإجازة المرضية ونسبة الأجر خلالها — <b>تحقق من آخر تحديث</b> لنص القانون.</p></div>
-      <div class="card"><h3>🤰 إجازة الوضع (الأمومة)</h3><p>للموظفة الحق في إجازة وضع مدفوعة الأجر حول موعد الولادة، وفق الشروط المنصوص عليها في القانون. المدة وعدد المرات وشروط الاستحقاق — <b>تحقق من آخر تحديث</b> لنص القانون، وقدّمي الطلب مسبقاً مع التقرير الطبي.</p></div>
-      <div class="card"><h3>⚖️ عقد العمل والتأمينات</h3><p>عقد العمل المكتوب يثبت حقوق الطرفين: المسمى الوظيفي، الأجر، ساعات العمل، والإجازات. والتأمينات الاجتماعية تسجل الموظف وتؤمن له المعاش والتعويضات وفق القانون. احتفظ دائماً بنسخة من عقدك، وتأكد من تسجيلك في التأمينات.</p></div>
+      <div class="card"><h3>🕐 ساعات العمل</h3><p>الحد الأقصى للتشغيل الفعلي 8 ساعات في اليوم أو 48 ساعة في الأسبوع، ولا تدخل فيها فترات الطعام والراحة (المادة 117). وفترة الراحة والطعام لا تقل في مجموعها عن ساعة، ولا يعمل العامل أكثر من 5 ساعات متصلة (المادة 118). والفترة بين بداية ساعات العمل ونهايتها لا تزيد على 10 ساعات يومياً، وتستثنى الأعمال المتقطعة بطبيعتها والأعمال ذات الطبيعة الخاصة بحيث لا يزيد التواجد على 12 ساعة (المادة 119). وفي جميع الأحوال لا يجوز أن تزيد ساعات وجود العامل بالمنشأة على 12 ساعة (المادة 121).</p></div>
+      <div class="card"><h3>🗓️ الراحة الأسبوعية</h3><p>للعامل راحة أسبوعية لا تقل عن 24 ساعة متصلة مدفوعة الأجر، بعد 6 أيام عمل متصلة على الأكثر (المادة 120). ومن اشتغل في يوم راحته الأسبوعية استحق مثلي أجره مع يوم راحة بديل في الأسبوع التالي (المادة 121).</p></div>
+      <div class="card"><h3>⏱️ العمل الإضافي</h3><p>لا يكون العمل الإضافي إلا لضرورات عمل غير عادية أو ظروف استثنائية، وعلى صاحب العمل إخطار الجهة الإدارية خلال 7 أيام (المادة 121). وأجر الساعة الإضافية: نهارية ×1.35 (الأجر + 35%)، ليلية ×1.7 (الأجر + 70%)، ويوم الراحة الأسبوعية ×2 مع يوم راحة بديل في الأسبوع التالي.</p></div>
+      <div class="card"><h3>🏖️ الإجازة السنوية</h3><p>الإجازة السنوية المدفوعة حسب قانون العمل 14 لسنة 2025 (المادة 124): 15 يوماً في السنة الأولى (بالتناسب لمن قضى 6–12 شهراً)، و21 يوماً من السنة الثانية، و30 يوماً بعد 10 سنوات خدمة أو بلوغ سن 50، و45 يوماً لذوي الإعاقة وقصار القامة، و+7 أيام للأعمال الخطرة أو المناطق النائية. ولا تُحتسب العطلات الرسمية وأيام الراحة الأسبوعية ضمن الإجازة السنوية، وعلى صاحب العمل منح 15 يوماً على الأقل سنوياً منها 6 أيام متصلة على الأقل، ويُسوَّى الرصيد أو يُصرَف نقداً كل 3 سنوات على الأقل (المادة 125).</p></div>
+      <div class="card"><h3>🤒 الإجازة المرضية</h3><p>إذا مرض العامل فله إجازة مرضية بتقرير طبي من الجهة الطبية المختصة، وتعويض الأجر حسب نظام التأمينات الاجتماعية: 75% من الأجر التأميني أول 90 يوماً، و85% للتسعين يوماً التالية، بحد أقصى 180 يوماً في السنة (المادة 131 تحيل النسبة والمدة إلى قانون التأمينات 148 لسنة 2019). وفي المنشآت الصناعية الخاضعة لقانون 15 لسنة 2017 فقط: كل 3 سنوات خدمة، 3 أشهر بأجر كامل ثم 6 أشهر بـ 85% ثم 3 أشهر بـ 75%، إذا قررت الجهة الطبية احتمال الشفاء، مع خصم ما يدفعه التأمين الاجتماعي (المادة 131 فقرة ثانية).</p></div>
+      <div class="card"><h3>🤰 إجازة الوضع (الأمومة)</h3><p>للموظفة إجازة وضع مدفوعة الأجر 4 أشهر (قبل الولادة وبعدها)، منها 45 يوماً على الأقل بعد الولادة، بحد أقصى 3 مرات طوال الخدمة (المادة 54). وتُخفَّض ساعات عملها اليومية ساعة على الأقل من الشهر السادس للحمل، ولا عمل إضافي أثناء الحمل ولمدة 6 أشهر بعد الولادة، ولها فترتا رضاعة لا تقل كل منهما عن 30 دقيقة تُحتسبان من وقت العمل، لمدة 24 شهراً من الولادة.</p></div>
+      <div class="card"><h3>⚖️ عقد العمل والتأمينات</h3><p>عقد العمل يُحرَّر كتابةً باللغة العربية في 4 نسخ: لصاحب العمل، وللعامل، ولمكتب التأمينات المختص، ولمديرية العمل (المادة 89)، ويجب أن يذكر تاريخ بدء العمل والأجر وطريقة وموعد صرفه وجميع المزايا النقدية والعينية. وفترة الاختبار 3 أشهر كحد أقصى، مرة واحدة فقط مع صاحب العمل نفسه (المادة 90). ويُحفظ ملف الخدمة 5 سنوات على الأقل بعد انتهاء العلاقة (المادة 92). والتأمينات الاجتماعية: حصة العامل 11% وحصة صاحب العمل 18.75% من الأجر التأميني في 2026 (بحد أدنى وأقصى 2,700–16,700 جنيه)، ومن 1 يناير 2027: 11.5% و19.25% (بحد أدنى وأقصى 3,200–19,300 جنيه) — قانون التأمينات 148 لسنة 2019.</p></div>
+      <div class="card"><h3>💰 الحد الأدنى للأجر</h3><p>الحد الأدنى لأجور العاملين بالقطاع الخاص 8,500 جنيه شهرياً اعتباراً من 1 يناير 2027 (كان 7,000 جنيه)، وأجر الساعة 34 جنيهاً صافياً للعاملين في أعمال مؤقتة بطبيعتها أو جزء من الوقت، والعلاوة الدورية السنوية لا تقل عن 3% من أجر الاشتراك التأميني بحد أدنى 350 جنيهاً — قرار المجلس القومي للأجور في اجتماع 15 نوفمبر 2026، ويسري على جميع منشآت القطاع الخاص دون استثناء. ومخالفة الحد الأدنى غرامتها 2,000–20,000 جنيه لكل عامل (المادة 287).</p></div>
+      <div class="card"><h3>🚪 إنهاء الخدمة والإخطار</h3><p>إنهاء العقد غير محدد المدة يكون بإخطار كتابي 3 أشهر من أي من الطرفين مهما كانت مدة الخدمة، ولا يجوز الإخطار أثناء الإجازة (المادة 156). والاستقالة كتابية وموقّعة ومعتمدة من مكتب العمل، ولصاحب العمل 10 أيام للبت فيها وإلا اعتُبرت مقبولة، ويجوز للعامل سحبها خلال 10 أيام من إخطاره بالقبول (المادة 167). والتسوية النهائية — الأجر حتى آخر يوم + مقابل رصيد الإجازات غير المستعمل + بدل الإخطار إن استحق — تُصرف خلال 7 أيام من مطالبة العامل (المادة 108)، وشهادة الخدمة خلال 15 يوماً من طلبها (المادة 175).</p></div>
     </div>
-    <div class="note">⚠️ تنبيه مهم: هذه الصفحة شرح عام للمفاهيم، وليست استشارة قانونية ولا بديلاً عن نص القانون. القوانين واللوائح تتغير — <b>تحقق من آخر تحديث</b> لقانون العمل المصري الحالي (آخر تحديث تشريعي معروف: قانون العمل رقم 14 لسنة 2025) ولائحة شركتك الداخلية قبل اتخاذ أي قرار، واسأل قسم شؤون العاملين أو محامياً مختصاً عند الحاجة.</div>
+    <div class="note">⚠️ تنبيه مهم: هذه الصفحة شرح عام للمفاهيم بأرقام من نص قانون العمل رقم 14 لسنة 2025 (سارٍ من 1 سبتمبر 2025) وقانون التأمينات الاجتماعية رقم 148 لسنة 2019، وليست استشارة قانونية ولا بديلاً عن نص القانون. القوانين واللوائح تتغير — راجع نص القانون ولائحة شركتك الداخلية قبل اتخاذ أي قرار، واسأل قسم شؤون العاملين أو محامياً مختصاً عند الحاجة.</div>
   </div>
 </section>
 
 <section id="leaves">
   <div class="wrap">
     <h2>🗂️ دليل الإجازات التفاعلي</h2>
-    <p class="lead">اختر نوع الإجازة لتعرف لمن تنطبق، وكيف تطلبها، وما المستندات التي تُطلب عادةً. الإرشادات عامة — التفاصيل والمدد حسب قانون العمل ولائحة شركتك.</p>
+    <p class="lead">اختر نوع الإجازة لتعرف لمن تنطبق، ومدتها حسب قانون العمل 14 لسنة 2025، وكيف تطلبها، وما المستندات التي تُطلب عادةً. الإجازة العارضة تُخصم من رصيد الإجازة السنوية، أما الأبوة والدراسة فلا تُخصمان منه.</p>
     <div class="card">
       <div class="chips" id="leaveChips" role="group" aria-label="أنواع الإجازات"></div>
       <div id="leaveOut"></div>
@@ -147,20 +314,87 @@ ul{padding-inline-start:20px}
 <section id="eos">
   <div class="wrap">
     <h2>🧮 حاسبة مكافأة نهاية الخدمة (End of Service — EOS)</h2>
-    <p class="lead">تقدير استرشادي لمكافأة نهاية الخدمة، بالطريقة الشائعة الاستخدام في الحساب. النتيجة تقدير وليست حكماً قانونياً — المبلغ النهائي يحدده عقدك ولائحة شركتك وقانون العمل والتأمينات.</p>
+    <p class="lead">تقدير استرشادي لمكافأة نهاية الخدمة حسب قانون العمل 14 لسنة 2025 — ولا توجد مكافأة عامة لكل عامل؛ تُستحق المكافأة في حالات محددة فقط، اختر حالتك أولاً:</p>
     <div class="card">
-      <div class="calc-grid">
-        <div><label for="wageIn">الأجر الشهري (جنيه)</label><input id="wageIn" type="number" min="0" step="1" value="15000" dir="ltr" placeholder="15000"></div>
+      <ul>
+        <li>العمل بعد سن الستين بلا حقوق تأمينية (المادة 172): نصف شهر عن كل سنة من أول 5 سنوات، وشهر عن كل سنة بعدها.</li>
+        <li>إنهاء صاحب العمل لعقد محدد المدة لأكثر من 5 سنوات (المادة 154): شهر عن كل سنة — ونطاقها للعقود محددة المدة الأقصر ما زال قيد التوضيح في التطبيق العملي.</li>
+        <li>الإنهاء لأسباب اقتصادية — إغلاق أو تقليص (المادة 241): شهر عن أول 5 سنوات، وشهر ونصف عن كل سنة بعدها.</li>
+        <li>الفصل غير المشروع (المادة 165): تعويض مستقل لا يقل عن شهرين عن كل سنة — هذا هو الحد الأدنى، وقد يُقدَّر التعويض بأكثر من ذلك.</li>
+        <li>الاستقالة أو انتهاء العقد بانقضاء مدته: لا مكافأة قانونية — التسوية النهائية فقط (الأجر حتى آخر يوم + مقابل رصيد الإجازات غير المستعمل، خلال 7 أيام من المطالبة).</li>
+      </ul>
+      <div class="calc-grid" style="margin-top:14px">
+        <div><label for="eosReason">سبب انتهاء الخدمة</label><select id="eosReason"><option value="art172">العمل بعد الستين بلا حقوق تأمينية — مادة 172</option><option value="art154">إنهاء صاحب العمل لعقد محدد المدة (أكثر من 5 سنوات) — مادة 154</option><option value="art241">الإنهاء لأسباب اقتصادية — مادة 241</option><option value="art165">الفصل غير المشروع — مادة 165</option><option value="none">الاستقالة أو انتهاء العقد بانقضاء مدته</option></select></div>
+        <div><label for="salaryIn">الراتب الأساسي الشهري (جنيه)</label><input id="salaryIn" type="number" min="0" step="1" value="15000" dir="ltr" placeholder="15000"></div>
+        <div><label for="allowIn">البدلات الشهرية (جنيه)</label><input id="allowIn" type="number" min="0" step="1" value="0" dir="ltr" placeholder="0"></div>
+        <div><label for="hazardIn">بدل الخطر الشهري (جنيه)</label><input id="hazardIn" type="number" min="0" step="1" value="0" dir="ltr" placeholder="0"></div>
+        <div><label for="wageIn">أجر التسوية الشهري (جنيه)</label><input id="wageIn" type="number" min="0" step="1" value="15000" dir="ltr" placeholder="15000"></div>
         <div><label for="yearsIn">سنوات الخدمة</label><input id="yearsIn" type="number" min="0" step="0.5" value="8" dir="ltr" placeholder="8"></div>
       </div>
-      <div style="margin-top:14px"><button class="btn primary" type="button" onclick="calcEOS()">احسب المكافأة</button></div>
+      <div class="note blue">أجر التسوية = الراتب الأساسي + البدلات الشهرية + بدل الخطر — بدل الخطر يُضمّ إلى أجر التسوية حسب اللائحة الداخلية والعقد. عدّل الأساسي أو البدلات أو بدل الخطر وسيُحدَّث أجر التسوية تلقائياً، أو اكتب أجر التسوية مباشرة.</div>
+      <div style="margin-top:14px"><button class="btn primary" type="button" onclick="calcEOSUI()">احسب المكافأة</button></div>
       <div id="eosErr"></div>
       <div class="result" id="eosOut"></div>
-      <div class="note"><b>المعادلة المستخدمة (ظاهرة على الشاشة):</b><br>
-      عن أول 5 سنوات: نصف شهر أجر عن كل سنة = 0.5 × الأجر الشهري × عدد السنوات (حتى 5 سنوات).<br>
-      عن السنوات بعد الخامسة: شهر أجر كامل عن كل سنة = 1 × الأجر الشهري × عدد السنوات بعد السنة الخامسة.<br>
-      <b>المكافأة = (0.5 × الأجر × سنوات أول 5 سنوات) + (1 × الأجر × السنوات بعد الخامسة).</b><br>
-      مثال: أجر 15,000 جنيه وخدمة 8 سنوات = (0.5 × 15,000 × 5) + (1 × 15,000 × 3) = 37,500 + 45,000 = <b>82,500 جنيه</b> (تقدير استرشادي).</div>
+      <div class="note"><b>المعادلات حسب سبب الانتهاء:</b><br>
+      المادة 172: (0.5 × الأجر × سنوات أول 5 سنوات) + (1 × الأجر × السنوات بعد الخامسة).<br>
+      المادة 154: (1 × الأجر × كل سنوات الخدمة).<br>
+      المادة 241: (1 × الأجر × سنوات أول 5 سنوات) + (1.5 × الأجر × السنوات بعد الخامسة).<br>
+      المادة 165: (2 × الأجر × كل سنوات الخدمة) — كحد أدنى للتعويض.<br>
+      مثال: أجر 15,000 جنيه وخدمة 8 سنوات = (0.5 × 15,000 × 5) + (1 × 15,000 × 3) = 37,500 + 45,000 = <b>82,500 جنيه</b> (تقدير استرشادي — هذا المثال على حالة المادة 172 فقط).</div>
+      <div class="note">الإخطار بإنهاء العقد غير محدد المدة: 3 أشهر من أي من الطرفين مهما كانت مدة الخدمة (المادة 156) — ولا يجوز الإخطار أثناء الإجازة، ويستحق العامل يوماً مدفوع الأجر أسبوعياً للبحث عن عمل. الاستقالة (المادة 167): كتابية وموقعة ومعتمدة من مكتب العمل، ولصاحب العمل 10 أيام للبت فيها وإلا اعتُبرت مقبولة، ويجوز للعامل سحبها خلال 10 أيام من إخطاره بالقبول. الوفاة أثناء الخدمة (المادة 169): تصرف الأسرة أجر شهرين مصروفات جنازة بحد أدنى 1,000 جنيه. التسوية النهائية (المادة 108): الأجر حتى آخر يوم + القيمة النقدية لرصيد الإجازات غير المستعمل + بدل الإخطار إن استحق، كلها خلال 7 أيام من مطالبة العامل؛ وشهادة الخدمة خلال 15 يوماً من طلبها (المادة 175).</div>
+    </div>
+  </div>
+</section>
+
+<section id="ramadan">
+  <div class="wrap">
+    <h2>🌙 وجبات رمضان — من شغلنا اليومي في شؤون العاملين</h2>
+    <p class="lead">في رمضان تقدّم الشركة وجبات إفطار لعمال الوردية الثانية فقط، مع عصير واحد لكل عامل، طوال الشهر كله. ومهمة شؤون العاملين كل يوم: جمع عدد الحاضرين من الوردية الثانية، وتجهيز الأوراق والكشوف الخاصة بالوجبات.</p>
+    <div class="card" style="margin-bottom:14px">
+      <h3>📅 رمضان 2027 — تواريخ متوقعة (تقدير فلكي)</h3>
+      <p>أول يوم صيام متوقع: <b>الاثنين 8 فبراير 2027</b> — 29 يوماً — آخر يوم صيام: <b>الاثنين 8 مارس 2027</b> — عيد الفطر: <b>الثلاثاء 9 مارس 2027</b>. التواريخ تقدير فلكي تُؤكَّد برؤية الهلال وإعلان دار الإفتاء قبل الاعتماد عليها، وقد تتحرك يوماً واحداً (فإذا لم يُرَ هلال شوال مساء 8 مارس أكمل رمضان 30 يوماً وصار العيد الأربعاء 10 مارس).</p>
+      <p style="margin-top:8px"><b>تخفيض ساعات العمل في رمضان سياسة شركة / عرف وليس حقاً قانونياً</b> — القانون لا ينص على أي تخفيض لساعات رمضان، والحد القانوني 8 ساعات يومياً / 48 ساعة أسبوعياً يسري طوال السنة.</p>
+    </div>
+    <div class="grid cols-2">
+      <div class="card">
+        <h3>كيف تسير الأمور كل يوم؟</h3>
+        <ul>
+          <li>في رمضان تُقدَّم الوجبات <b>لعمال الوردية الثانية فقط</b> — وليس لكل الورديات.</li>
+          <li>لكل عامل حاضر: <b>وجبة واحدة + عصير واحد</b>.</li>
+          <li>الوجبات طوال <b>الشهر كله</b>، يوماً بيوم.</li>
+          <li>شؤون العاملين تجمع <b>عدد الحاضرين اليومي</b> من الوردية الثانية.</li>
+          <li>ثم تجهز <b>الأوراق والكشوف</b> اليومية الخاصة بالوجبات والعصائر.</li>
+          <li>المواصلات في الشركة على حساب الشركة لكل الموظفين — لكن الوجبات في رمضان للوردية الثانية فقط.</li>
+          <li>الوجبات ميزة تقدّمها الشركة وليست حقاً قانونياً.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>🧮 أداة عدّ الوجبات اليومية</h3>
+        <label for="ramDate">التاريخ</label>
+        <input id="ramDate" type="date" value="2027-02-08" dir="ltr">
+        <label for="ramCount" style="margin-top:10px">عدد الحاضرين من الوردية الثانية اليوم</label>
+        <input id="ramCount" type="number" min="0" step="1" value="0" dir="ltr" placeholder="مثال: 40">
+        <label for="ramNotes" style="margin-top:10px">ملاحظات (اختياري)</label>
+        <input id="ramNotes" type="text" placeholder="مثال: وردية مسائية">
+        <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn primary" type="button" onclick="calcRamadan()">احسب اليوم</button>
+          <button class="btn primary" type="button" onclick="saveMealDay()">سجّل هذا اليوم في الشهر</button>
+          <button class="btn" type="button" onclick="applyRamadanPreset()">إعداد رمضان 2027 (8 فبراير – 8 مارس، 29 يوماً)</button>
+        </div>
+        <div id="ramErr"></div>
+        <div class="result" id="ramOut"></div>
+        <div class="result" id="ramTotal"></div>
+        <p style="margin-top:10px;font-size:.92rem;color:var(--muted)">القاعدة: وجبة واحدة + عصير واحد لكل حاضر. السجل محفوظ في متصفحك فقط (localStorage)، ولا يُرسل لأي مكان. فترة الوجبات 8 فبراير – 8 مارس 2027 (29 يوماً)؛ يوم 9 مارس عيد الفطر وليس يوم وجبات.</p>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h3>📋 سجل أيام رمضان والتصدير</h3>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+        <button class="btn" type="button" onclick="exportMealsCSV()">تصدير CSV</button>
+        <button class="btn" type="button" onclick="printMeals()">طباعة السجل</button>
+        <button class="btn" type="button" onclick="resetMeals()">تصفير الشهر</button>
+      </div>
+      <div id="mealsTable"></div>
     </div>
   </div>
 </section>
@@ -174,42 +408,63 @@ ul{padding-inline-start:20px}
       <div class="card"><h3>🔄 دورة الحضور (Attendance Cycle)</h3><p>دورة الحضور هي الفترة التي يُحسب عليها الحضور والغياب والتأخير والعمل الإضافي قبل إقفال الشهر. في بعض أماكن العمل تكون الدورة من يوم 26 إلى يوم 25 من الشهر التالي، وفي أماكن أخرى تكون من أول الشهر لآخره — اسأل شؤون العاملين عن دورة شركتك بالضبط، وتابع كشف حضورك قبل الإقفال.</p></div>
       <div class="card"><h3>☀️ الوردية النهارية (Day Shift)</h3><p>وردية العمل في النهار، وغالباً تبدأ صباحاً وتنتهي بعد الظهر. فيها يكون معظم العمل الإداري والتعامل مع الإدارات والموردين.</p></div>
       <div class="card"><h3>🌙 الوردية الليلية (Night Shift)</h3><p>وردية العمل ليلاً، وتبدأ مساءً وتنتهي صباح اليوم التالي أو بعد الظهر. تحتاج تنظيماً للنوم والمواصلات، ويُحسب حضورها وانصرافها بنفس نظام البصمة، مع مراعاة أن تاريخ الانصراف يكون في اليوم التالي لتاريخ الحضور.</p></div>
-      <div class="card"><h3>📋 إقفال الشهر (Month-End Closing)</h3><p>في نهاية كل دورة حضور يجمع قسم شؤون العاملين كشوف الحضور والغياب والتأخير والإجازات والعمل الإضافي، ويراجعها مع رؤساء الأقسام، ثم يرسلها للحسابات لصرف المرتبات. راجع كشفك قبل الإقفال: أي خطأ في الحضور أو الإجازة أسهل تصحيحه قبل الإقفال منه بعده.</p></div>
+      <div class="card"><h3>⏱️ سقف التواجد اليومي: 12 ساعة</h3><p>أقصى مدة للتواجد اليومي في المنشأة 12 ساعة (المادة 121، قانون العمل 14 لسنة 2025: «وفي جميع الأحوال»)؛ لا يوجد قرار وزاري يجيز وردية 16 ساعة، واتفاق العاملين بينهم على المبادلة لا يرفع السقف (المادة 6: بطلان أي اتفاق ينتقص من حقوق العامل)؛ ومبادلة 4 ساعات خيار متاح فقط وليست قاعدة أساسية ولا حقاً قانونياً ولا أجراً إضافياً — أكّد مع الشؤون القانونية قبل الاعتماد عليها.</p></div>
+      <div class="card"><h3>🗓️ جدول الورديات</h3><p>يجب أن يكون جدول الورديات معلناً في مكان ظاهر بالمنشأة، وأن تُخطَر الجهة الإدارية بأي تعديل خلال 7 أيام (المادة 122) — والمبادلات غير المثبتة في الجدول مخالفة مستقلة.</p></div>
+      <div class="card"><h3>⏰ العمل الإضافي (Overtime)</h3><p>الساعات الإضافية تُحتسب في الرواتب حسب النوع: نهارية ×1.35 (+35%)، ليلية ×1.7 (+70%)، يوم الراحة الأسبوعية ×2 مع يوم راحة بديل في الأسبوع التالي (المادة 121، قانون العمل 14 لسنة 2025). ولا تكون الساعات الإضافية إلا لضرورات عمل غير عادية، وعلى صاحب العمل إخطار الجهة الإدارية خلال 7 أيام.</p></div>
       <div class="card"><h3>⏰ التأخير والغياب</h3><p>التأخير والغياب من غير إذن مسبق أو عذر مقبول يؤثر على المرتب والتقييم، وقد يصل إلى جزاءات حسب لائحة الجزاءات المعتمدة في المنشأة. إذا تأخرت أو غبت لظرف طارئ، أبلغ مديرك وشؤون العاملين في أقرب وقت، وقدّم ما يثبت العذر إن وُجد.</p></div>
+      <div class="card"><h3>📋 إقفال الشهر (Month-End Closing)</h3><p>في نهاية كل دورة حضور يجمع قسم شؤون العاملين كشوف الحضور والغياب والتأخير والإجازات والعمل الإضافي، ويراجعها مع رؤساء الأقسام، ثم يرسلها للحسابات لصرف المرتبات. راجع كشفك قبل الإقفال: أي خطأ في الحضور أو الإجازة أسهل تصحيحه قبل الإقفال منه بعده.</p><p style="margin-top:8px">قائمة إقفال الشهر: أكمل كل البنود ثم اقفل الشهر. الشهر المقفل لا تُعدَّل فيه سجلات الحضور — ويمكن فكّ القفل عند الحاجة للتصحيح.</p>
+      <ul class="checklist" id="closeList"></ul>
+      <p id="closeStatus" style="font-weight:700;margin:10px 0"></p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn primary" type="button" onclick="closeMonth()">اقفل الشهر</button><button class="btn" type="button" onclick="reopenMonth()">فكّ القفل</button></div></div>
     </div>
   </div>
 </section>
 
-<section id="ramadan">
+
+<section id="insurance">
   <div class="wrap">
-    <h2>🌙 وجبات رمضان — من شغلنا اليومي في شؤون العاملين</h2>
-    <p class="lead">في رمضان تقدّم الشركة وجبات إفطار لعمال الوردية الثانية فقط، مع عصير واحد لكل عامل، طوال الشهر كله. ومهمة شؤون العاملين كل يوم: جمع عدد الحاضرين من الوردية الثانية، وتجهيز الأوراق الخاصة بالوجبات.</p>
+    <h2>🛡️ التأمينات الاجتماعية — باختصار</h2>
+    <p class="lead">الحصص والحدود والإجراءات والمواعيد حسب قانون التأمينات الاجتماعية رقم 148 لسنة 2019.</p>
     <div class="grid cols-2">
-      <div class="card">
-        <h3>كيف تسير الأمور كل يوم؟</h3>
-        <ul>
-          <li>في رمضان تُقدَّم الوجبات <b>لعمال الوردية الثانية فقط</b> — وليس لكل الورديات.</li>
-          <li>لكل عامل حاضر: <b>وجبة واحدة + عصير واحد</b>.</li>
-          <li>الوجبات طوال <b>الشهر كله</b>، يوماً بيوم.</li>
-          <li>شؤون العاملين تجمع <b>عدد الحاضرين اليومي</b> من الوردية الثانية.</li>
-          <li>ثم تجهز <b>الأوراق والكشوف</b> اليومية الخاصة بالوجبات والعصائر.</li>
-          <li>المواصلات في الشركة على حساب الشركة لكل الموظفين — لكن الوجبات في رمضان للوردية الثانية فقط.</li>
-        </ul>
+      <div class="card"><h3>💵 حصص الاشتراك</h3><p>في 2026: حصة العامل 11% وحصة صاحب العمل 18.75% من الأجر التأميني، بحد أدنى وأقصى للأجر التأميني 2,700–16,700 جنيه. ومن 1 يناير 2027: 11.5% و19.25%، بحد أدنى وأقصى 3,200–19,300 جنيه. الأجر التأميني = أجر يناير بعد البدلات المستثناة (مثل بدل الانتقال والسكن)، ويثبت طوال السنة.</p></div>
+      <div class="card"><h3>👴 المعاش</h3><p>سن 60 + 15 سنة اشتراك فعلي (180 شهراً). والحد الأدنى للمعاش 1,755 جنيه شهرياً في 2026، و2,080 جنيه من يناير 2027، والحد الأقصى 13,360 جنيه. والمعاش المبكر: 25 سنة اشتراك فعلي (300 شهر) كحد أدنى. والزيادة السنوية للمعاش كل يوليو حتى 15% مرتبطة بالتضخم. وسن التقاعد يرتفع: 61 سنة في يوليو 2032، ثم +1 كل سنتين حتى 65 سنة في يوليو 2040.</p></div>
+      <div class="card"><h3>📝 إجراءات ومواعيد</h3><p>استمارة س1 خلال أسبوعين من الالتحاق؛ س2 عند تغيير الأجر (التعديل السنوي في يناير)؛ س6 خلال أسبوع من انتهاء الخدمة (الموعد الآمن — ويتداول أيضاً رقم أسبوعين). والاشتراكات مستحقة في أول الشهر التالي، ولا مبلغ إضافي إذا دُفعت خلال 15 يوماً؛ والتأخير: متوسط عائد أذون الخزانة + 2% شهرياً.</p></div>
+      <div class="card"><h3>🚑 إصابة العمل</h3><p>استمارة 22 فوراً، وإبلاغ الشرطة خلال 48 ساعة، والحادث الجسيم للجهة الإدارية خلال 24 ساعة.</p></div>
+      <div class="card"><h3>💰 الرواتب — كيف يُحسب الأجر؟</h3><p>أجر الساعة = الراتب ÷ 30 ÷ 8، وأجر الساعة الإضافية حسب نوعها: نهارية ×1.35 (+35%)، ليلية ×1.7 (+70%)، يوم الراحة الأسبوعية ×2 مع يوم راحة بديل في الأسبوع التالي (المادة 121). ضريبة الدخل تُحسب سنوياً بعد خصم التأمينات والإعفاء الشخصي ثم تُقسَّم على 12 — وهذه هي الطريقة الشهرية البسيطة، بينما نظام المنظومة الموحدة لمصلحة الضرائب يحسب الضريبة تراكمياً، فقد تختلف الأرقام إذا تغيّر الأجر خلال السنة. صافي الراتب = الراتب + البدلات + أجر الساعات الإضافية − التأمينات − ضريبة الدخل − صندوق الشهداء (0.05%) − الجزاءات + المكافآت − قسط السلفة المستحق في هذا الشهر.</p></div>
+      <div class="card"><h3>🎉 العطلات الرسمية</h3><p>العطلات الرسمية 12 مناسبة مدفوعة الأجر وفق القرار الوزاري 294 لسنة 2025 (منها: عيد الفطر يومان، عيد الأضحى 3 أيام بما فيها يوم عرفة)؛ والتشغيل في العطلة بمثلي الأجر أو يوم آخر عوضاً عنه بناءً على طلب كتابي من العامل (المادة 129). تواريخ 2027 تقديرية: عيد الفطر 10–12 مارس، عيد الأضحى 16–19 مايو، رأس السنة الهجرية 6 يونيو، المولد النبوي 15 أغسطس 2027 — تُراجَع مع إعلان مجلس الوزراء كل سنة.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contract">
+  <div class="wrap">
+    <h2>📋 العقد والتأديب وإنهاء الخدمة — ما يجب أن تعرفه</h2>
+    <p class="lead">من تطبيق شؤون العاملين: العقد والتأديب وإنهاء الخدمة حسب قانون العمل 14 لسنة 2025 والقرارات الوزارية.</p>
+    <div class="grid cols-2">
+      <div class="card"><h3>📝 العقد</h3><p>كتابةً، بالعربية، في 4 نسخ (المادة 89 + القرار الوزاري 214 لسنة 2025)، ويجب أن يذكر تاريخ بدء العمل والأجر وطريقة وموعد صرفه وجميع المزايا النقدية والعينية؛ ويُخطَر مديرية العمل خلال 15 يوماً من تجديد العقد محدد المدة أو عدم تجديده أو إنهائه، وفترة الاختبار 3 أشهر كحد أقصى مرة واحدة (المادة 90)، وملف الخدمة يُحفظ 5 سنوات على الأقل بعد انتهاء العلاقة (المادة 92).</p></div>
+      <div class="card"><h3>⚠️ التأديب</h3><p>الخصم التأديبي بحد أقصى 5 أيام من الأجر الأساسي عن المخالفة الواحدة وبحد أقصى 5 أيام في الشهر؛ والتحقيق يبدأ خلال 7 أيام من اكتشاف المخالفة ويستمر 3 أشهر كحد أقصى، ولا يوقع الجزاء بعد 30 يوماً من انتهاء التحقيق (القرار الوزاري 162 لسنة 2026)؛ والفصل كجزاء تأديبي من اختصاص المحكمة العمالية وحدها وليس صاحب العمل (المادة 148). والجزاءات تُخصم والمكافآت تُضاف في راتب نفس الشهر.</p></div>
+      <div class="card"><h3>💸 غرامات قانون العمل</h3><p>المادة 287: 2,000–20,000 جنيه لكل عامل (مخالفة المواد 45 و104 و108)؛ المادة 288: 500–5,000 جنيه لكل عامل (مخالفات الساعات والإجازات)؛ المادة 286: 1,000–20,000 جنيه (مخالفة جدول ساعات العمل، المادة 122)؛ المادة 294: 1,000–20,000 جنيه (مخالفات التأديب)؛ المادة 290: 500–1,000 جنيه لكل عامل (كعب العمل).</p></div>
+      <div class="card"><h3>🏢 اللائحة الداخلية</h3><p>كل منشأة خاصة بها 10 عمال فأكثر يجب أن تضع لائحة تنظيم عمل تغطي 15 بنداً (منها التعيين والعقود والأجور وساعات العمل والإجازات والتأديب وإنهاء الخدمة) — القرار الوزاري 162 لسنة 2026 (سارٍ من 14 أغسطس 2026).</p></div>
+      <div class="card"><h3>🚪 إنهاء الخدمة</h3><p>الإخطار 3 أشهر من أي من الطرفين (المادة 156)؛ والاستقالة كتابية ومعتمدة من مكتب العمل (المادة 167)؛ والتسوية النهائية خلال 7 أيام من المطالبة (المادة 108)؛ وشهادة الخدمة خلال 15 يوماً من طلبها (المادة 175). وكعب العمل: لا يجوز تشغيل عامل بدونه إلا إذا سجّل خلال 30 يوماً من بدء العمل، ويُعاد للجهة المُصدِرة خلال 45 يوماً من بدء العمل (المادتان 33 و35).</p></div>
+      <div class="card"><h3>⚖️ المحاكم العمالية</h3><p>المحاكم العمالية المتخصصة بدأت عملها 1 أكتوبر 2025. والفصل كجزاء تأديبي من اختصاص المحكمة العمالية وحدها وليس صاحب العمل (المادة 148).</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="buslines">
+  <div class="wrap">
+    <h2>🚌 خطوط الباصات — Bus Lines</h2>
+    <p class="lead">من تطبيق شؤون العاملين: سجل خطوط نقل الموظفين — اسم الخط ومساره وسعته والسائق والركاب. لا يوجد نص قانوني ينظم خطوط الباصات في المصادر؛ هذه أداة تنظيمية داخلية فقط، وسجّل خطوط شركتك بنفسك أدناه (تُحفظ في متصفحك فقط).</p>
+    <div class="card">
+      <div class="calc-grid">
+        <div><label for="busName">اسم الخط</label><input id="busName" type="text" placeholder="مثال: خط شبين الكوم"></div>
+        <div><label for="busRoute">المسار (محطات مفصولة بفاصلة)</label><input id="busRoute" type="text" placeholder="مثال: الموقف الرئيسي، الجامعة"></div>
+        <div><label for="busCap">السعة (عدد المقاعد)</label><input id="busCap" type="number" min="0" step="1" dir="ltr" placeholder="25"></div>
+        <div><label for="busDriver">السائق</label><input id="busDriver" type="text" placeholder="اسم السائق"></div>
       </div>
-      <div class="card">
-        <h3>🧮 أداة عدّ الوجبات اليومية</h3>
-        <label for="ramCount">عدد الحاضرين من الوردية الثانية اليوم</label>
-        <input id="ramCount" type="number" min="0" step="1" value="0" dir="ltr" placeholder="مثال: 40">
-        <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
-          <button class="btn primary" type="button" onclick="calcRamadan()">احسب اليوم</button>
-          <button class="btn" type="button" onclick="addRamadanDay()">أضف إلى إجمالي الشهر</button>
-          <button class="btn" type="button" onclick="resetRamadan()">تصفير الشهر</button>
-        </div>
-        <div id="ramErr"></div>
-        <div class="result" id="ramOut"></div>
-        <div class="result" id="ramTotal"></div>
-        <p style="margin-top:10px;font-size:.92rem;color:var(--muted)">القاعدة: وجبة واحدة + عصير واحد لكل حاضر. الإجمالي الشهري محفوظ في متصفحك فقط (localStorage)، ولا يُرسل لأي مكان.</p>
-      </div>
+      <div style="margin-top:14px"><button class="btn primary" type="button" onclick="addBusLine()">أضف الخط</button></div>
+      <div id="busErr"></div>
+      <div id="busList" style="margin-top:10px"></div>
     </div>
   </div>
 </section>
@@ -219,7 +474,8 @@ ul{padding-inline-start:20px}
     <h2>📁 ملف الموظف — Employee File</h2>
     <p class="lead">قائمة بما يحتويه ملف الموظف عادةً. علّم على ما هو جاهز في ملفك، وستُحفظ علاماتك في متصفحك فقط.</p>
     <div class="card">
-      <div class="progress"><i id="docBar"></i></div>
+      <div class="note">ملاحظة: لا توجد قائمة واحدة «لمسوغات التعيين» في نص قانون العمل 14 لسنة 2025 نفسه؛ القائمة أدناه مركّبة من واجبات قانونية (العقد — المادة 89؛ كعب العمل — المادتان 33 و35؛ ملف الخدمة — المادة 92؛ استمارة التأمينات س1) ومن الممارسة المعمول بها في شؤون العاملين. شهادة الموقف من التجنيد للذكور فقط، والفيش الجنائي يُطلب عادةً للوظائف التي تتعامل مع الأموال أو العُهد.</div>
+      <div class="progress" style="margin-top:14px"><i id="docBar"></i></div>
       <p id="docCount" style="font-weight:700;margin-bottom:10px"></p>
       <ul class="checklist" id="docList"></ul>
       <div class="note">💡 احتفظ بنسخ من كل مستنداتك لنفسك، وتأكد أن بياناتك في الملف مطابقة لبيانات بطاقتك وعقدك، وأبلغ شؤون العاملين فوراً بأي تغيير (عنوان، رقم هاتف، حالة اجتماعية).</div>
@@ -239,24 +495,38 @@ ul{padding-inline-start:20px}
 </section>
 </main>
 
-<footer>
+<!-- Shared footer. -->
+
+<!-- Statistics (Amr Stats — anonymous visit counter). -->
+<section class="amr-stats-section" aria-label="الإحصائيات">
   <div class="wrap">
-    <p><b>Developed by Amr Mahdey</b></p>
-    <p>شؤون الموظفين — HR &amp; Personnel — دليل مجاني، يعمل من المتصفح، من غير سيرفر ولا اشتراك.</p>
-    <p><a href="https://amrmahdey3-dotcom.github.io/apps/">amrmahdey3-dotcom.github.io/apps</a> · <a href="https://www.linkedin.com/in/amr-osama-mahdey-029868418">LinkedIn</a> · <a href="https://github.com/amrmahdey3-dotcom/it-support-portfolio">GitHub</a></p>
+    <div data-amr-stats="hrpersonnel"></div>
+  </div>
+</section>
+
+<footer class="amui-xfoot">
+  <div class="amui-xfoot-inner">
+    <div class="amui-xfoot-links">
+      <a href="https://amrmahdey3-dotcom.github.io/apps/">بوابة التطبيقات</a>
+      <a href="https://amrmahdey3-dotcom.github.io/ccna-learn/">تعلم CCNA</a>
+      <a href="https://amrmahdey3-dotcom.github.io/cv-builder-site/">باني السيرة الذاتية</a>
+      <a href="https://amrmahdey3-dotcom.github.io/job-search/">البحث عن شغل</a>
+      <a href="https://amrmahdey3-dotcom.github.io/hr-personnel/">شؤون الموظفين</a>
+      <a href="https://amrmahdey3-dotcom.github.io/free-tools/">أدوات مجانية</a>
+      <a href="https://amrmahdey3-dotcom.github.io/personal-portfolio/">الملف الشخصي</a>
+      <a href="https://amrmahdey3-dotcom.github.io/apps-store/">متجر التطبيقات</a>
+      <a href="https://amrmahdey3-dotcom.github.io/English-Learn/">تعلم الإنجليزية</a>
+      <a href="https://www.linkedin.com/in/amr-osama-mahdey-029868418">LinkedIn</a>
+      <a href="https://github.com/amrmahdey3-dotcom">GitHub</a>
+    </div>
+    <p class="amui-xfoot-credit"><b>Developed by Amr Mahdey</b></p>
   </div>
 </footer>
 
+<script src="data/eos-v1.js"></script>
 <script>
 "use strict";
 /* ---------- pure logic (testable, no DOM dependency) ---------- */
-function eosCalc(wage, years){
-  var first = Math.min(years, 5);
-  var after = Math.max(0, years - 5);
-  var firstPart = 0.5 * wage * first;
-  var afterPart = 1 * wage * after;
-  return {firstYears: first, afterYears: after, firstPart: firstPart, afterPart: afterPart, total: firstPart + afterPart};
-}
 function ramadanCalc(count){
   var n = Math.max(0, Math.floor(count));
   return {meals: n, juices: n, totalItems: 2 * n};
@@ -274,10 +544,13 @@ try{ if(localStorage.getItem('hr-theme') === 'dark'){ root.setAttribute('data-th
 
 /* ---------- leave guide ---------- */
 var LEAVES = {
-  annual: {label: 'إجازة سنوية (Annual Leave)', who: 'كل موظف استوفى شروط الاستحقاق حسب قانون العمل ولائحة الشركة، ويزيد رصيدها عادةً مع سنوات الخدمة.', how: 'قدّم طلب إجازة مسبقاً (نموذج الإجازة) لمديرك المباشر، ثم اعتمده من شؤون العاملين، وتأكد من رصيدك قبل تقديم الطلب. عدد الأيام وشروط الترحيل — تحقق من آخر تحديث لنص القانون.', docs: 'نموذج طلب الإجازة معتمداً من المدير المباشر — وفي بعض الشركات: إثبات بديل يقوم بعملك أثناء غيابك.'},
-  sick: {label: 'إجازة مرضية (Sick Leave)', who: 'أي موظف مرض ولا يستطيع العمل، وفق تقرير طبي معتمد.', how: 'أبلغ مديرك وشؤون العاملين بأسرع وقت ممكن، وقدّم التقرير الطبي، والتزم بمدة الإجازة المحددة في التقرير. نسبة الأجر خلالها ومدتها — تحقق من آخر تحديث لنص القانون.', docs: 'تقرير طبي معتمد من جهة طبية مختصة (وفي بعض الحالات: تقرير التأمين الصحي) + نموذج طلب الإجازة.'},
-  emergency: {label: 'إجازة طارئة (Emergency Leave)', who: 'أي موظف يواجه ظرفاً عاجلاً غير متوقع (ظرف عائلي أو طارئ) يمنعه من الحضور.', how: 'أبلغ مديرك فوراً بالهاتف أو بأي وسيلة متاحة، ثم قدّم طلب الإجازة كتابةً عند عودتك، مع توضيح الظرف. تُخصم عادةً من رصيد الإجازة السنوية أو تُعامل حسب لائحة الشركة — اسأل شؤون العاملين.', docs: 'طلب إجازة مكتوب بعد العودة + ما يثبت الظرف الطارئ إن وُجد (حسب طبيعة الظرف).'},
-  maternity: {label: 'إجازة وضع (Maternity Leave)', who: 'الموظفة الحامل، وفق الشروط المنصوص عليها في قانون العمل.', how: 'قدّمي الطلب مسبقاً قبل الموعد المتوقع للولادة، مع التقرير الطبي، وأبلغي شؤون العاملين بموعد العودة المتوقع. المدة وعدد المرات وشروط الاستحقاق — تحقق من آخر تحديث لنص القانون.', docs: 'تقرير طبي يثبت الحمل وموعد الولادة المتوقع + شهادة ميلاد الطفل بعد الولادة + نموذج طلب الإجازة.'},
+  annual: {label: 'إجازة سنوية (Annual Leave)', who: 'كل موظف حسب قانون العمل (المادة 124): 15 يوماً في السنة الأولى (بالتناسب لمن قضى 6–12 شهراً)، و21 يوماً من السنة الثانية، و30 يوماً بعد 10 سنوات خدمة أو بلوغ سن 50، و45 يوماً لذوي الإعاقة وقصار القامة، و+7 أيام للأعمال الخطرة أو المناطق النائية. ولا تُحتسب العطلات الرسمية وأيام الراحة الأسبوعية ضمنها.', how: 'قدّم طلب إجازة مسبقاً لمديرك المباشر، ثم اعتمده من شؤون العاملين، وتأكد من رصيدك قبل تقديم الطلب. ويجب أن يمنحك صاحب العمل 15 يوماً على الأقل سنوياً منها 6 أيام متصلة، ويُسوَّى الرصيد أو يُصرَف نقداً كل 3 سنوات على الأقل.', docs: 'نموذج طلب الإجازة معتمداً من المدير المباشر.'},
+  casual: {label: 'إجازة عارضة (Casual Leave)', who: 'أي موظف يحتاج يوماً أو يومين لظرف عاجل. المدة: 7 أيام في السنة كحد أقصى، ويومان متتاليان كحد أقصى في المرة الواحدة — وتُخصم من رصيد الإجازة السنوية (المادة 128).', how: 'أبلغ مديرك فوراً، ثم قدّم طلب الإجازة كتابةً عند عودتك.', docs: 'طلب إجازة مكتوب بعد العودة + ما يثبت الظرف إن وُجد.'},
+  sick: {label: 'إجازة مرضية (Sick Leave)', who: 'أي موظف مرض ولا يستطيع العمل، وفق تقرير طبي معتمد. المدة والأجر: حسب نظام التأمينات الاجتماعية — 75% من الأجر التأميني أول 90 يوماً، و85% للتسعين يوماً التالية، بحد أقصى 180 يوماً في السنة (المادة 131). وفي المنشآت الصناعية الخاضعة لقانون 15 لسنة 2017 فقط: كل 3 سنوات خدمة، 3 أشهر بأجر كامل ثم 6 أشهر بـ 85% ثم 3 أشهر بـ 75%، إذا قررت الجهة الطبية احتمال الشفاء.', how: 'أبلغ مديرك وشؤون العاملين بأسرع وقت ممكن، وقدّم التقرير الطبي، والتزم بمدة الإجازة المحددة في التقرير.', docs: 'تقرير طبي معتمد من جهة طبية مختصة (وفي بعض الحالات: تقرير التأمين الصحي) + نموذج طلب الإجازة.'},
+  paternity: {label: 'إجازة أبوة (Paternity Leave)', who: 'الأب في يوم ولادة طفله. المدة: يوم واحد مدفوع الأجر في يوم الولادة، لا تُخصم من الرصيد السنوي، بحد أقصى 3 مرات طوال الخدمة (المادة 128).', how: 'أبلغ مديرك وشؤون العاملين في يوم الولادة، وقدّم ما يثبتها.', docs: 'شهادة ميلاد الطفل + نموذج طلب الإجازة.'},
+  study: {label: 'إجازة دراسة (Study Leave)', who: 'العامل الطالب الذي لديه امتحانات. المدة: أيام الامتحان الفعلية بأجر، ولا تُخصم من الرصيد السنوي (المادة 126).', how: 'أخطر صاحب العمل قبل الامتحان بـ 10 أيام على الأقل، وقدّم إثبات دخول الامتحان فعلاً. ويجوز للعامل الطالب تثبيت موعد إجازته السنوية بإخطار قبلها بـ 15 يوماً على الأقل.', docs: 'إخطار كتابي قبل الامتحان بـ 10 أيام + إثبات دخول الامتحان (جدول الامتحان أو شهادة الحضور).'},
+  hajj: {label: 'إجازة حج (Hajj Leave)', who: 'العامل الذي أمضى 5 سنوات متصلة مع صاحب العمل ويريد أداء فريضة الحج أو زيارة بيت المقدس. المدة: شهر واحد مدفوع الأجر، مرة واحدة طوال الخدمة (المادة 130).', how: 'قدّم الطلب مسبقاً بوقت كافٍ مع ما يثبت السفر.', docs: 'طلب إجازة مكتوب + ما يثبت السفر للحج أو الزيارة.'},
+  maternity: {label: 'إجازة وضع (Maternity Leave)', who: 'الموظفة الحامل. المدة: 4 أشهر مدفوعة الأجر (قبل الولادة وبعدها)، منها 45 يوماً على الأقل بعد الولادة، بحد أقصى 3 مرات طوال الخدمة (المادة 54).', how: 'قدّمي الطلب مسبقاً قبل الموعد المتوقع للولادة، مع التقرير الطبي، وأبلغي شؤون العاملين بموعد العودة المتوقع.', docs: 'تقرير طبي يثبت الحمل وموعد الولادة المتوقع + شهادة ميلاد الطفل بعد الولادة + نموذج طلب الإجازة.'},
   unpaid: {label: 'إجازة بدون أجر (Unpaid Leave)', who: 'أي موظف نفد رصيده من الإجازات المدفوعة، أو لديه ظرف خاص يحتاج غياباً أطول، وبموافقة الإدارة.', how: 'قدّم طلباً مكتوباً يوضح السبب والمدة المطلوبة، ويحتاج موافقة المدير المباشر وشؤون العاملين (والإدارة في المدد الطويلة). انتبه: الإجازة بدون أجر تؤثر على الأجر، وقد تؤثر على التأمينات والاستحقاقات — اسأل شؤون العاملين عن الأثر قبل التقديم.', docs: 'طلب مكتوب بالسبب والمدة + موافقة المدير المباشر وشؤون العاملين + ما يثبت السبب إن وُجد.'}
 };
 var leaveKeys = Object.keys(LEAVES);
@@ -300,42 +573,100 @@ function showLeave(k){
 renderLeaveChips();
 showLeave('annual');
 
-/* ---------- EOS calculator ---------- */
-function fmt(n){ return n.toLocaleString('en-US'); }
-function calcEOS(){
+/* ---------- EOS calculator (shared data/eos-v1.js: calcEOS + eosSettlementWage) ---------- */
+function fmtNum(n){ return (+n || 0).toLocaleString('en-US'); }
+function syncWage(){
+  var s = parseFloat(document.getElementById('salaryIn').value) || 0;
+  var a = parseFloat(document.getElementById('allowIn').value) || 0;
+  var h = parseFloat(document.getElementById('hazardIn').value) || 0;
+  var w = (typeof eosSettlementWage === 'function') ? eosSettlementWage(s, a, h) : (s + a + h);
+  document.getElementById('wageIn').value = w;
+}
+['salaryIn','allowIn','hazardIn'].forEach(function(id){
+  document.getElementById(id).addEventListener('input', syncWage);
+});
+var EOS_ROW_LABELS = {eos_first5: 'عن أول 5 سنوات', eos_after5: 'عن السنوات بعد الخامسة', eos_all_years: 'عن كل سنوات الخدمة'};
+function calcEOSUI(){
   var err = document.getElementById('eosErr'), out = document.getElementById('eosOut');
   err.innerHTML = ''; out.innerHTML = '';
   var wage = parseFloat(document.getElementById('wageIn').value);
   var years = parseFloat(document.getElementById('yearsIn').value);
-  if(isNaN(wage) || wage <= 0){ err.innerHTML = '<div class="error">اكتب أجراً شهرياً صحيحاً أكبر من صفر.</div>'; return; }
+  var reason = document.getElementById('eosReason').value;
+  if(isNaN(wage) || wage <= 0){ err.innerHTML = '<div class="error">اكتب أجر تسوية شهرياً صحيحاً أكبر من صفر.</div>'; return; }
   if(isNaN(years) || years < 0){ err.innerHTML = '<div class="error">اكتب عدد سنوات خدمة صحيحاً (صفر أو أكثر).</div>'; return; }
-  var r = eosCalc(wage, years);
-  out.innerHTML =
-    '<div class="row"><span>عن أول 5 سنوات (' + r.firstYears + ' سنة × نصف شهر)</span><b>' + fmt(r.firstPart) + ' جنيه</b></div>' +
-    '<div class="row"><span>عن السنوات بعد الخامسة (' + r.afterYears + ' سنة × شهر كامل)</span><b>' + fmt(r.afterPart) + ' جنيه</b></div>' +
-    '<div class="row total"><span>المكافأة التقديرية الإجمالية</span><b>' + fmt(r.total) + ' جنيه</b></div>' +
-    '<div class="note">هذا تقدير استرشادي بالطريقة الموضحة أعلاه، وليس حكماً قانونياً. المبلغ النهائي يحدده عقدك ولائحة شركتك وقانون العمل والتأمينات — راجع شؤون العاملين قبل الاعتماد عليه.</div>';
+  if(reason === 'none'){
+    out.innerHTML = '<div class="row total"><span>المكافأة القانونية</span><b>0 جنيه</b></div>' +
+      '<div class="note">الاستقالة أو انتهاء العقد بانقضاء مدته: لا مكافأة نهاية خدمة قانونية — التسوية النهائية فقط (الأجر حتى آخر يوم + مقابل رصيد الإجازات غير المستعمل، خلال 7 أيام من المطالبة).</div>';
+    return;
+  }
+  var res = calcEOS(wage, years, reason);
+  var rowsHtml = res.rows.map(function(rw){
+    return '<div class="row"><span>' + (EOS_ROW_LABELS[rw.labelKey] || rw.labelKey) + ' (' + rw.years + ' سنة × ' + rw.rate + ' شهر)</span><b>' + fmtNum(rw.months * res.wage) + ' جنيه</b></div>';
+  }).join('');
+  out.innerHTML = rowsHtml +
+    '<div class="row"><span>إجمالي الأشهر المستحقة</span><b>' + res.totalMonths + ' شهر</b></div>' +
+    '<div class="row total"><span>المكافأة التقديرية الإجمالية</span><b>' + fmtNum(res.total) + ' جنيه</b></div>' +
+    (reason === 'art165' ? '<div class="note">الفصل غير المشروع: التعويض لا يقل عن شهرين عن كل سنة — هذا هو الحد الأدنى، وقد يُقدَّر التعويض بأكثر من ذلك.</div>' : '') +
+    '<div class="note">هذا تقدير استرشادي، وليس حكماً قانونياً. المبلغ النهائي يحدده عقدك ولائحة شركتك وقانون العمل والتأمينات — راجع شؤون العاملين قبل الاعتماد عليه.</div>';
 }
-calcEOS();
+calcEOSUI();
 
-/* ---------- Ramadan headcount ---------- */
-var RAM_KEY = 'hr-ramadan-total-v1';
-function loadRamadan(){
-  try{ var v = JSON.parse(localStorage.getItem(RAM_KEY) || 'null'); return v || {days:0, meals:0, juices:0}; }catch(e){ return {days:0, meals:0, juices:0}; }
+/* ---------- Ramadan meals — HR app meals-tab shape (hr-meals-v1) ---------- */
+/* One-time migration: old site key hr-ramadan-total-v1 ({days,meals,juices}, no dates)
+   is copied into the new shape as `legacy` and the OLD KEY IS KEPT (never deleted).
+   MEALS range: 8 Feb – 8 Mar 2027 (29 days). 9 Mar is Eid, not a meals day. */
+var RAM_OLD_KEY = 'hr-ramadan-total-v1';
+var MEALS_KEY = 'hr-meals-v1';
+function defaultMealsSite(){ return {year:2027, start:'2027-02-08', days:29, confirmed:false, entries:{}, legacy:null}; }
+function loadMeals(){
+  try{ var v = JSON.parse(localStorage.getItem(MEALS_KEY) || 'null');
+    if(v && typeof v === 'object'){ if(!v.entries || typeof v.entries !== 'object') v.entries = {}; return v; } }catch(e){}
+  var m = defaultMealsSite();
+  try{ var old = JSON.parse(localStorage.getItem(RAM_OLD_KEY) || 'null');
+    if(old && ((+old.days || 0) > 0 || (+old.meals || 0) > 0 || (+old.juices || 0) > 0)){
+      m.legacy = {days:+old.days || 0, meals:+old.meals || 0, juices:+old.juices || 0, from:RAM_OLD_KEY};
+    } }catch(e){}
+  saveMeals(m);
+  return m;
 }
-function saveRamadan(t){ try{ localStorage.setItem(RAM_KEY, JSON.stringify(t)); }catch(e){} }
-function renderRamadanTotal(){
-  var t = loadRamadan();
+function saveMeals(m){ try{ localStorage.setItem(MEALS_KEY, JSON.stringify(m)); }catch(e){} }
+function mealsRange(m){
+  var start = new Date(m.start + 'T00:00:00');
+  var end = new Date(start); end.setDate(end.getDate() + (m.days || 29) - 1);
+  return {start:start, end:end};
+}
+function mealsTotals(m){
+  var days = 0, meals = 0, juices = 0, attendees = 0;
+  Object.keys(m.entries).forEach(function(d){ var c = +m.entries[d].count || 0; days += 1; meals += c; juices += c; attendees += c; });
+  if(m.legacy){ days += m.legacy.days; meals += m.legacy.meals; juices += m.legacy.juices; }
+  return {days:days, meals:meals, juices:juices, avg: days ? Math.round(attendees / Math.max(1, Object.keys(m.entries).length)) : 0, entryDays: Object.keys(m.entries).length};
+}
+function renderMeals(){
+  var m = loadMeals(), t = mealsTotals(m);
+  var legacyHtml = m.legacy ? '<div class="row"><span>من السجل القديم (قبل الترحيل: ' + m.legacy.days + ' يوم)</span><b>' + m.legacy.meals + ' وجبة / ' + m.legacy.juices + ' عصير</b></div>' : '';
   document.getElementById('ramTotal').innerHTML =
+    legacyHtml +
     '<div class="row"><span>أيام مسجلة في الشهر</span><b>' + t.days + '</b></div>' +
     '<div class="row"><span>إجمالي الوجبات في الشهر</span><b>' + t.meals + '</b></div>' +
-    '<div class="row"><span>إجمالي العصائر في الشهر</span><b>' + t.juices + '</b></div>';
+    '<div class="row"><span>إجمالي العصائر في الشهر</span><b>' + t.juices + '</b></div>' +
+    '<div class="row"><span>متوسط الحاضرين يومياً</span><b>' + (t.entryDays ? t.avg : '—') + '</b></div>';
+  var dates = Object.keys(m.entries).sort();
+  if(!dates.length && !m.legacy){
+    document.getElementById('mealsTable').innerHTML = '<p style="color:var(--muted)">لا توجد أيام مسجلة بعد في رمضان 2027.</p>';
+    return;
+  }
+  var rows = dates.map(function(d){
+    var e = m.entries[d];
+    return '<tr><td dir="ltr">' + d + '</td><td>' + (+e.count || 0) + '</td><td>' + (+e.count || 0) + '</td><td>' + (+e.count || 0) + '</td><td>' + (e.notes || '') + '</td><td><button class="btn" type="button" data-d="' + d + '" onclick="deleteMealDay(this.dataset.d)">حذف</button></td></tr>';
+  }).join('');
+  document.getElementById('mealsTable').innerHTML =
+    '<table><thead><tr><th>التاريخ</th><th>الحاضرون</th><th>وجبات</th><th>عصير</th><th>ملاحظات</th><th></th></tr></thead><tbody>' + rows + '</tbody></table>' +
+    (m.legacy ? '<p style="margin-top:8px;font-size:.92rem;color:var(--muted)">يشمل الإجمالي أعلاه ' + m.legacy.days + ' يوماً من السجل القديم (مفتاح ' + m.legacy.from + '، محفوظ كما هو ولم يُحذف).</p>' : '');
 }
 function calcRamadan(){
   var err = document.getElementById('ramErr'), out = document.getElementById('ramOut');
   err.innerHTML = ''; out.innerHTML = '';
-  var v = document.getElementById('ramCount').value;
-  var count = parseInt(v, 10);
+  var count = parseInt(document.getElementById('ramCount').value, 10);
   if(isNaN(count) || count < 0){ err.innerHTML = '<div class="error">اكتب عدداً صحيحاً للحاضرين (صفر أو أكثر).</div>'; return; }
   var r = ramadanCalc(count);
   out.innerHTML =
@@ -344,20 +675,63 @@ function calcRamadan(){
     '<div class="row"><span>العصائر المطلوبة اليوم (1 لكل حاضر)</span><b>' + r.juices + '</b></div>';
   return r;
 }
-function addRamadanDay(){
+function saveMealDay(){
   var r = calcRamadan();
   if(!r) return;
-  var t = loadRamadan();
-  t.days += 1; t.meals += r.meals; t.juices += r.juices;
-  saveRamadan(t);
-  renderRamadanTotal();
+  var date = document.getElementById('ramDate').value;
+  var err = document.getElementById('ramErr');
+  var m = loadMeals(), range = mealsRange(m);
+  var d = new Date((date || '') + 'T00:00:00');
+  if(!date || isNaN(d.getTime()) || d < range.start || d > range.end){
+    err.innerHTML = '<div class="error">التاريخ يجب أن يكون داخل فترة الوجبات: من ' + m.start + ' إلى ' + range.end.toISOString().slice(0,10) + ' (29 يوماً).</div>';
+    return;
+  }
+  m.entries[date] = {count: r.meals, notes: document.getElementById('ramNotes').value || ''};
+  saveMeals(m);
+  renderMeals();
 }
-function resetRamadan(){
-  if(!confirm('تصفير إجمالي الشهر؟ سيتم مسح كل الأيام المسجلة.')) return;
-  saveRamadan({days:0, meals:0, juices:0});
-  renderRamadanTotal();
+function deleteMealDay(date){
+  var m = loadMeals();
+  delete m.entries[date];
+  saveMeals(m);
+  renderMeals();
 }
-renderRamadanTotal();
+function applyRamadanPreset(){
+  var m = loadMeals();
+  m.year = 2027; m.start = '2027-02-08'; m.days = 29; m.confirmed = false;
+  saveMeals(m);
+  document.getElementById('ramDate').value = '2027-02-08';
+  renderMeals();
+}
+function exportMealsCSV(){
+  var m = loadMeals();
+  var lines = ['\uFEFFالتاريخ,الحاضرون,وجبات,عصير,ملاحظات'];
+  Object.keys(m.entries).sort().forEach(function(d){
+    var e = m.entries[d];
+    var notes = String(e.notes || '').replace(/"/g, '""');
+    lines.push(d + ',' + (+e.count || 0) + ',' + (+e.count || 0) + ',' + (+e.count || 0) + ',"' + notes + '"');
+  });
+  var t = mealsTotals(m);
+  lines.push('الإجمالي,' + t.days + ' يوم,' + t.meals + ',' + t.juices + ',');
+  var blob = new Blob([lines.join('\n')], {type:'text/csv;charset=utf-8'});
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'ramadan-meals-2027.csv';
+  document.body.appendChild(a); a.click(); a.remove();
+}
+function printMeals(){
+  document.body.classList.add('meals-print');
+  window.print();
+  setTimeout(function(){ document.body.classList.remove('meals-print'); }, 500);
+}
+function resetMeals(){
+  if(!confirm('تصفير سجل أيام الشهر؟ سيتم مسح الأيام المسجلة بالتواريخ (السجل القديم المُرحَّل يبقى كما هو).')) return;
+  var m = loadMeals();
+  m.entries = {};
+  saveMeals(m);
+  renderMeals();
+}
+renderMeals();
 
 /* ---------- documents checklist ---------- */
 var DOCS = [
@@ -368,11 +742,17 @@ var DOCS = [
   'شهادة التأمينات الاجتماعية / رقم التأمين',
   'صحيفة الحالة الجنائية (الفيش) إن طُلبت',
   'شهادة الموقف من التجنيد (للذكور)',
-  'الكشف الطبي / شهادة اللياقة الصحية إن طُلبت'
+  'الكشف الطبي / شهادة اللياقة الصحية إن طُلبت',
+  'شهادة القيد / كعب العمل (يُعاد للجهة المُصدِرة خلال 45 يوماً من بدء العمل)',
+  'صور شخصية حديثة',
+  'صورة استمارة س6 من جهة العمل السابقة (لمن كان مؤمَّناً عليه من قبل فقط)',
+  'ملف بلاستيك لحفظ المستندات'
 ];
 var DOC_KEY = 'hr-docs-v1';
 function loadDocs(){
-  try{ var v = JSON.parse(localStorage.getItem(DOC_KEY) || 'null'); return Array.isArray(v) ? v : DOCS.map(function(){ return false; }); }catch(e){ return DOCS.map(function(){ return false; }); }
+  var blank = DOCS.map(function(){ return false; });
+  try{ var v = JSON.parse(localStorage.getItem(DOC_KEY) || 'null'); if(Array.isArray(v)){ for(var i = 0; i < DOCS.length; i++) blank[i] = !!v[i]; return blank; } }catch(e){}
+  return blank;
 }
 function renderDocs(){
   var state = loadDocs();
@@ -387,11 +767,527 @@ function renderDocs(){
       var s = loadDocs();
       s[parseInt(cb.getAttribute('data-i'), 10)] = cb.checked;
       try{ localStorage.setItem(DOC_KEY, JSON.stringify(s)); }catch(e){}
-      renderDocs();
+      
+/* ---------- month-end closing checklist (app close_note) ---------- */
+var CLOSE_ITEMS = [
+  'مراجعة كشوف الحضور والغياب والتأخير',
+  'مراجعة الإجازات المعتمدة هذا الشهر',
+  'مراجعة ساعات العمل الإضافي',
+  'مراجعة الجزاءات والمكافآت',
+  'مراجعة كشف الرواتب قبل إرساله للحسابات',
+  'إرسال الكشوف المعتمدة للحسابات لصرف المرتبات'
+];
+var CLOSE_KEY = 'hr-closing-v1';
+function loadClosing(){
+  try{ var v = JSON.parse(localStorage.getItem(CLOSE_KEY) || 'null');
+    if(v && Array.isArray(v.items)) return v; }catch(e){}
+  return {items: CLOSE_ITEMS.map(function(){ return false; }), closed: ''};
+}
+function saveClosing(c){ try{ localStorage.setItem(CLOSE_KEY, JSON.stringify(c)); }catch(e){} }
+function renderClosing(){
+  var c = loadClosing();
+  document.getElementById('closeList').innerHTML = CLOSE_ITEMS.map(function(item, i){
+    return '<li class="' + (c.items[i] ? 'done' : '') + '"><label><input type="checkbox" data-i="' + i + '"' + (c.items[i] ? ' checked' : '') + '><span>' + item + '</span></label></li>';
+  }).join('');
+  document.getElementById('closeStatus').textContent = c.closed ? ('الشهر مقفل: ' + c.closed + ' — لا تُعدَّل سجلات الحضور في الشهر المقفل.') : ('مكتمل: ' + c.items.filter(Boolean).length + ' من ' + CLOSE_ITEMS.length + ' بنوداً');
+  document.querySelectorAll('#closeList input').forEach(function(cb){
+    cb.addEventListener('change', function(){
+      var s = loadClosing();
+      s.items[parseInt(cb.getAttribute('data-i'), 10)] = cb.checked;
+      saveClosing(s);
+      renderClosing();
+    });
+  });
+}
+function closeMonth(){
+  var c = loadClosing();
+  if(c.items.indexOf(false) !== -1){ alert('أكمل كل بنود قائمة الإقفال أولاً قبل قفل الشهر.'); return; }
+  var now = new Date();
+  c.closed = now.toLocaleDateString('ar-EG', {year:'numeric', month:'long', day:'numeric'});
+  saveClosing(c);
+  renderClosing();
+}
+function reopenMonth(){
+  var c = loadClosing();
+  c.closed = '';
+  saveClosing(c);
+  renderClosing();
+}
+renderClosing();
+
+/* ---------- bus lines (app buslines module; user adds their own lines) ---------- */
+var BUS_KEY = 'hr-buslines-v1';
+function loadBus(){
+  try{ var v = JSON.parse(localStorage.getItem(BUS_KEY) || 'null'); return Array.isArray(v) ? v : []; }catch(e){ return []; }
+}
+function saveBus(list){ try{ localStorage.setItem(BUS_KEY, JSON.stringify(list)); }catch(e){} }
+function renderBus(){
+  var list = loadBus();
+  document.getElementById('busList').innerHTML = list.length ? '<table><thead><tr><th>الخط</th><th>المسار</th><th>السعة</th><th>السائق</th><th></th></tr></thead><tbody>' +
+    list.map(function(b, i){
+      return '<tr><td>' + b.name + '</td><td>' + (b.route || '') + '</td><td>' + (b.capacity || '') + '</td><td>' + (b.driver || '') + '</td><td><button class="btn" type="button" onclick="deleteBusLine(' + i + ')">حذف</button></td></tr>';
+    }).join('') + '</tbody></table>' : '<p style="color:var(--muted)">لا توجد خطوط مسجلة بعد — أضف خطوط شركتك من النموذج أعلاه.</p>';
+}
+function addBusLine(){
+  var err = document.getElementById('busErr');
+  err.innerHTML = '';
+  var name = document.getElementById('busName').value.trim();
+  if(!name){ err.innerHTML = '<div class="error">اكتب اسم الخط أولاً.</div>'; return; }
+  var list = loadBus();
+  list.push({name:name, route:document.getElementById('busRoute').value.trim(), capacity:document.getElementById('busCap').value, driver:document.getElementById('busDriver').value.trim()});
+  saveBus(list);
+  document.getElementById('busName').value = ''; document.getElementById('busRoute').value = '';
+  document.getElementById('busCap').value = ''; document.getElementById('busDriver').value = '';
+  renderBus();
+}
+function deleteBusLine(i){
+  var list = loadBus();
+  list.splice(i, 1);
+  saveBus(list);
+  renderBus();
+}
+renderBus();
+
+renderDocs();
     });
   });
 }
 renderDocs();
+</script>
+<script>
+/* Firebase config — Amr Mahdey Apps (stats only; loaded on demand by the Amr Stats snippet). */
+var FB_CONFIG = {apiKey: '<redacted>', authDomain: 'amr-mahdey-apps.firebaseapp.com', projectId: 'amr-mahdey-apps', storageBucket: 'amr-mahdey-apps.firebasestorage.app', messagingSenderId: '95599769424', appId: '1:95599769424:web:de0ec19dfe272e9e1bde55', measurementId: 'G-TYVZG08KG7'};
+</script>
+<script>
+/* ============ Amr Mahdey Stats — anonymous visit counter + dashboard ============
+   CANONICAL SNIPPET v2 — inline this whole block into every app and site file.
+   Worker replaces hrpersonnel and ar only ('en' for apps, 'ar' for sites).
+   App IDs: nettools | hub | hr | cvbuilder | english | portal |
+            ccna | cvsite | jobsearch | hrpersonnel | freetools | portfolio |
+            appsstore | englishsite
+   LAYOUT (v2): matches the preview mockup "معاينة لوحة الإحصائيات"
+   (artifact m-yn-lwh-l-hsy-yt) — navy/gold, Arabic RTL: 4 cards
+   (total visits / today's visits / unique visitors / regions count),
+   bar chart (last 7 days), regions list with relative bars, regions-in-Egypt
+   block, per-app breakdown, age-brackets section in its natural empty state
+   with explanation. Mockup numbers were illustrative only; this dashboard
+   shows REAL data from the counter below — never invented numbers.
+   HONEST DEFINITIONS (do not change):
+   - Total / today's visits: cloud totals when readable, else local loads.
+   - Unique visitors: UNIQUE DEVICES TODAY from the cloud day document
+     (the counter dedupes one device once per day per app). Local-only the
+     card shows "–" + the uniqueNeedCloud note — a local count cannot know
+     other devices. Never show local loads as "unique visitors".
+   - Regions count: number of distinct timezones seen (approximate regions).
+     Region is an APPROXIMATION from device timezone + language — labelled
+     as such, never an exact country.
+   - Regions-in-Egypt: only the Cairo-timezone count can be shown; a
+     governorate breakdown is NOT available from timezone data (note says so).
+   - Age: NEVER collected, NEVER invented. The age section shows the 5
+     brackets with empty bars + the explanation note until Firebase Analytics
+     reports brackets (only once traffic is high enough).
+   RULES (do not break):
+   - ZERO network at page load. No fetch, no script injection, no console
+     output of any kind at load. Counting is local-only at load.
+   - Cloud (Firestore) + Firebase Analytics load ONLY on first user
+     interaction (pointerdown / keydown / scroll, once per load) or when the
+     Stats panel / Account panel opens. On a blocked network that attempt
+     costs 1 console error (Chromium logs any failed fetch — round-32
+     precedent, same as the Account panel); in production (online visitors)
+     it costs nothing. Never attempt twice in one load.
+   - Anonymous only: no IP, no identifiers, no personal data.
+   - All failures silent (try/catch everywhere, no console.* calls).
+   - localStorage key: amr-stats-v1 (shared per origin across all apps/sites).
+   - Firestore (only when reachable AND the stats rules are applied in the
+     console): stats-v1/{appId} {totalVisits, regions, updatedAt} and
+     stats-v1/{appId}/days/{YYYY-MM-DD} {visits, regions}. Cloud counts one
+     device once per day per app (local dedupe flag). If the rules are not
+     applied yet, writes are denied silently and the dashboard stays local.
+   - Firebase Analytics: only if FB_CONFIG.measurementId is set (Amr enables
+     Analytics in the console and gives the ID). Otherwise the dashboard
+     shows the analyticsOff note. No measurementId => no analytics fetch.
+   ========================================================================== */
+(function () {
+  var APP_ID = 'hrpersonnel';
+  var DEFAULT_LANG = 'ar';
+  var LS_KEY = 'amr-stats-v1';
+  var SDK = 'https://www.gstatic.com/firebasejs/10.12.2/';
+  var cloudAttempted = false, cloudReady = false, analyticsDone = false;
+  var memFallback = null;
+  var cloudCache = null, cloudWeekCache = null;
+
+  var STRINGS = {
+    ar: { statsTitle: 'الإحصائيات', totalVisits: 'إجمالي الزيارات', todayVisits: 'زيارات اليوم', uniqueVisitors: 'زوار مميزون', regionsCount: 'عدد المناطق', daysVisited: 'أيام الزيارة', region: 'المنطقة (تقريبية)', thisDevice: 'هذا الجهاز', allDevices: 'كل الأجهزة', last7Days: 'زيارات آخر 7 أيام', ageTitle: 'الفئات العمرية', egyptRegions: 'مناطق في مصر', cairoLabel: 'القاهرة (توقيت)', egyptNote: 'التفصيل حسب المحافظة غير متاح — توقيت الجهاز وحده لا يحدد المحافظة.', uniqueNeedCloud: 'تظهر مع بيانات السحابة.', cloudUnavailable: 'بيانات السحابة غير متاحة حالياً — تُعرض بيانات هذا الجهاز فقط.', analyticsOff: 'تحليلات Firebase غير مفعّلة بعد — فعّل Analytics من الكونسول وأضف measurementId.', ageNote: 'الفئات العمرية (18-24، 25-34...) تأتي من Firebase Analytics فقط عندما يكون عدد الزوار كبيراً بما يكفي، وستكون فارغة في البداية. لا نعرف سن أي زائر.', refresh: 'تحديث من السحابة', noVisitsYet: 'لا توجد زيارات مسجلة بعد على هذا الجهاز.', visits: 'زيارة', cloudNote: 'العدّاد السحابي يعدّ جهازاً واحداً مرة واحدة في اليوم لكل تطبيق.' },
+    en: { statsTitle: 'Statistics', totalVisits: 'Total visits', todayVisits: "Today's visits", uniqueVisitors: 'Unique visitors', regionsCount: 'Regions', daysVisited: 'Days visited', region: 'Region (approximate)', thisDevice: 'This device', allDevices: 'All devices', last7Days: 'Visits — last 7 days', ageTitle: 'Age brackets', egyptRegions: 'Regions in Egypt', cairoLabel: 'Cairo (timezone)', egyptNote: 'Breakdown by governorate is not available — device timezone alone does not identify the governorate.', uniqueNeedCloud: 'Shown with cloud data.', cloudUnavailable: 'Cloud data unavailable right now — showing this device only.', analyticsOff: 'Firebase Analytics is not enabled yet — enable Analytics in the console and add the measurementId.', ageNote: 'Age brackets (18-24, 25-34...) come from Firebase Analytics only once traffic is high enough, and will be empty at first. We never know any visitor\'s age.', refresh: 'Refresh from cloud', noVisitsYet: 'No visits recorded on this device yet.', visits: 'visits', cloudNote: 'The cloud counter counts one device once per day per app.' },
+    fr: { statsTitle: 'Statistiques', totalVisits: 'Visites totales', todayVisits: 'Visites du jour', uniqueVisitors: 'Visiteurs uniques', regionsCount: 'Régions', daysVisited: 'Jours visités', region: 'Région (approximative)', thisDevice: 'Cet appareil', allDevices: 'Tous les appareils', last7Days: 'Visites — 7 derniers jours', ageTitle: 'Tranches d\'âge', egyptRegions: 'Régions en Égypte', cairoLabel: 'Le Caire (fuseau horaire)', egyptNote: 'Le détail par gouvernorat n\'est pas disponible — le fuseau horaire seul ne l\'identifie pas.', uniqueNeedCloud: 'Affiché avec les données cloud.', cloudUnavailable: 'Données cloud indisponibles — cet appareil uniquement.', analyticsOff: 'Firebase Analytics n\'est pas encore activé — activez Analytics dans la console et ajoutez le measurementId.', ageNote: 'Les tranches d\'âge (18-24, 25-34...) proviennent de Firebase Analytics uniquement lorsque le trafic est suffisant, et seront vides au début. Nous ne connaissons l\'âge d\'aucun visiteur.', refresh: 'Actualiser depuis le cloud', noVisitsYet: 'Aucune visite enregistrée sur cet appareil.', visits: 'visites', cloudNote: 'Le compteur cloud compte un appareil une fois par jour par application.' },
+    it: { statsTitle: 'Statistiche', totalVisits: 'Visite totali', todayVisits: 'Visite di oggi', uniqueVisitors: 'Visitatori unici', regionsCount: 'Regioni', daysVisited: 'Giorni visitati', region: 'Regione (approssimativa)', thisDevice: 'Questo dispositivo', allDevices: 'Tutti i dispositivi', last7Days: 'Visite — ultimi 7 giorni', ageTitle: 'Fasce d\'età', egyptRegions: 'Regioni in Egitto', cairoLabel: 'Il Cairo (fuso orario)', egyptNote: 'Il dettaglio per governatorato non è disponibile — il fuso orario da solo non lo identifica.', uniqueNeedCloud: 'Mostrato con i dati cloud.', cloudUnavailable: 'Dati cloud non disponibili — solo questo dispositivo.', analyticsOff: 'Firebase Analytics non è ancora attivo — attivalo dalla console e aggiungi il measurementId.', ageNote: 'Le fasce d\'età (18-24, 25-34...) provengono da Firebase Analytics solo quando il traffico è sufficiente, e all\'inizio saranno vuote. Non conosciamo l\'età di nessun visitatore.', refresh: 'Aggiorna dal cloud', noVisitsYet: 'Nessuna visita registrata su questo dispositivo.', visits: 'visite', cloudNote: 'Il contatore cloud conta un dispositivo una volta al giorno per app.' },
+    es: { statsTitle: 'Estadísticas', totalVisits: 'Visitas totales', todayVisits: 'Visitas de hoy', uniqueVisitors: 'Visitantes únicos', regionsCount: 'Regiones', daysVisited: 'Días visitados', region: 'Región (aproximada)', thisDevice: 'Este dispositivo', allDevices: 'Todos los dispositivos', last7Days: 'Visitas — últimos 7 días', ageTitle: 'Grupos de edad', egyptRegions: 'Regiones en Egipto', cairoLabel: 'El Cairo (zona horaria)', egyptNote: 'El desglose por gobernación no está disponible — la zona horaria por sí sola no la identifica.', uniqueNeedCloud: 'Se muestra con los datos en la nube.', cloudUnavailable: 'Datos en la nube no disponibles — solo este dispositivo.', analyticsOff: 'Firebase Analytics aún no está activado — actívalo en la consola y añade el measurementId.', ageNote: 'Los grupos de edad (18-24, 25-34...) provienen de Firebase Analytics solo cuando el tráfico es suficiente, y estarán vacíos al principio. Nunca conocemos la edad de ningún visitante.', refresh: 'Actualizar desde la nube', noVisitsYet: 'Aún no hay visitas registradas en este dispositivo.', visits: 'visitas', cloudNote: 'El contador en la nube cuenta un dispositivo una vez al día por aplicación.' },
+    de: { statsTitle: 'Statistiken', totalVisits: 'Besuche gesamt', todayVisits: 'Besuche heute', uniqueVisitors: 'Einzelbesucher', regionsCount: 'Regionen', daysVisited: 'Besuchte Tage', region: 'Region (ungefähr)', thisDevice: 'Dieses Gerät', allDevices: 'Alle Geräte', last7Days: 'Besuche — letzte 7 Tage', ageTitle: 'Altersgruppen', egyptRegions: 'Regionen in Ägypten', cairoLabel: 'Kairo (Zeitzone)', egyptNote: 'Aufschlüsselung nach Gouvernorat nicht verfügbar — die Zeitzone allein identifiziert es nicht.', uniqueNeedCloud: 'Wird mit Cloud-Daten angezeigt.', cloudUnavailable: 'Cloud-Daten derzeit nicht verfügbar — nur dieses Gerät.', analyticsOff: 'Firebase Analytics ist noch nicht aktiviert — aktiviere Analytics in der Konsole und füge die measurementId hinzu.', ageNote: 'Altersgruppen (18-24, 25-34...) stammen nur aus Firebase Analytics, sobald der Traffic hoch genug ist, und sind anfangs leer. Wir kennen das Alter keines Besuchers.', refresh: 'Aus der Cloud aktualisieren', noVisitsYet: 'Noch keine Besuche auf diesem Gerät.', visits: 'Besuche', cloudNote: 'Der Cloud-Zähler zählt ein Gerät einmal pro Tag pro App.' },
+    tr: { statsTitle: 'İstatistikler', totalVisits: 'Toplam ziyaret', todayVisits: 'Bugünkü ziyaretler', uniqueVisitors: 'Benzersiz ziyaretçi', regionsCount: 'Bölgeler', daysVisited: 'Ziyaret edilen günler', region: 'Bölge (yaklaşık)', thisDevice: 'Bu cihaz', allDevices: 'Tüm cihazlar', last7Days: 'Ziyaretler — son 7 gün', ageTitle: 'Yaş aralıkları', egyptRegions: 'Mısır\'daki bölgeler', cairoLabel: 'Kahire (saat dilimi)', egyptNote: 'İllere göre ayrım mevcut değil — cihaz saat dilimi tek başına ili belirlemez.', uniqueNeedCloud: 'Bulut verileriyle gösterilir.', cloudUnavailable: 'Bulut verileri şu anda yok — yalnızca bu cihaz.', analyticsOff: 'Firebase Analytics henüz etkin değil — konsoldan Analytics\'i etkinleştirip measurementId ekleyin.', ageNote: 'Yaş aralıkları (18-24, 25-34...) yalnızca trafik yeterli olduğunda Firebase Analytics\'ten gelir ve başlangıçta boş olur. Hiçbir ziyaretçinin yaşını bilmiyoruz.', refresh: 'Buluttan yenile', noVisitsYet: 'Bu cihazda henüz ziyaret kaydedilmedi.', visits: 'ziyaret', cloudNote: 'Bulut sayacı, uygulama başına günde bir kez bir cihaz sayar.' }
+  };
+  var AGE_BRACKETS = ['18-24', '25-34', '35-44', '45-54', '55+'];
+  var APP_NAMES = { nettools: 'NetTools', hub: 'Job Hunt Hub', hr: 'HR', cvbuilder: 'CV Builder', english: 'English', portal: 'Portal', ccna: 'CCNA', cvsite: 'CV Builder site', jobsearch: 'Job Search', hrpersonnel: 'HR Personnel', freetools: 'Free Tools', portfolio: 'Portfolio', appsstore: 'Apps Store', englishsite: 'English Learn' };
+  var APP_IDS = ['nettools', 'hub', 'hr', 'cvbuilder', 'english', 'portal', 'ccna', 'cvsite', 'jobsearch', 'hrpersonnel', 'freetools', 'portfolio', 'appsstore', 'englishsite'];
+
+  function lang() {
+    try {
+      var l = localStorage.getItem('amr-lang-v1') || document.documentElement.lang || DEFAULT_LANG || 'ar';
+      l = String(l).toLowerCase().slice(0, 2);
+      return STRINGS[l] ? l : (DEFAULT_LANG === 'ar' ? 'ar' : 'en');
+    } catch (e) { return DEFAULT_LANG === 'ar' ? 'ar' : 'en'; }
+  }
+  function t(k) { var l = lang(); return (STRINGS[l] && STRINGS[l][k]) || STRINGS.en[k] || STRINGS.ar[k] || k; }
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function todayStr() { try { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); } catch (e) { return 'unknown'; } }
+  function lastNDays(n) {
+    var out = [];
+    try {
+      var d = new Date();
+      for (var i = n - 1; i >= 0; i--) {
+        var x = new Date(d.getFullYear(), d.getMonth(), d.getDate() - i);
+        out.push(x.getFullYear() + '-' + ('0' + (x.getMonth() + 1)).slice(-2) + '-' + ('0' + x.getDate()).slice(-2));
+      }
+    } catch (e) {}
+    return out;
+  }
+  function regionInfo() {
+    var tz = 'unknown', lg = 'unknown';
+    try { tz = (Intl.DateTimeFormat().resolvedOptions().timeZone) || 'unknown'; } catch (e) {}
+    try { lg = navigator.language || 'unknown'; } catch (e) {}
+    return { tz: tz, lang: lg, key: String(tz).replace(/[^A-Za-z0-9]/g, '_') };
+  }
+
+  function loadStore() {
+    try { var raw = localStorage.getItem(LS_KEY); if (raw) { var o = JSON.parse(raw); if (o && typeof o === 'object') return o; } } catch (e) {}
+    if (memFallback) return memFallback;
+    memFallback = { apps: {}, cloud: {} };
+    return memFallback;
+  }
+  function saveStore(o) {
+    try { localStorage.setItem(LS_KEY, JSON.stringify(o)); } catch (e) { memFallback = o; }
+  }
+  function appStore(o) {
+    if (!o.apps) o.apps = {};
+    if (!o.apps[APP_ID]) o.apps[APP_ID] = { total: 0, days: {}, regions: {} };
+    var a = o.apps[APP_ID];
+    if (typeof a.total !== 'number') a.total = 0;
+    if (!a.days) a.days = {};
+    if (!a.regions) a.regions = {};
+    return a;
+  }
+
+  /* Local counting — runs at load, no network. */
+  function recordLoad() {
+    try {
+      var o = loadStore(), a = appStore(o), r = regionInfo(), d = todayStr();
+      a.total += 1;
+      a.days[d] = (a.days[d] || 0) + 1;
+      a.regions[r.tz] = (a.regions[r.tz] || 0) + 1;
+      saveStore(o);
+    } catch (e) {}
+  }
+
+  function localStats() {
+    try {
+      var o = loadStore(), a = appStore(o), d = todayStr();
+      var days = Object.keys(a.days || {}).length;
+      var regions = [];
+      for (var k in a.regions) regions.push([k, a.regions[k]]);
+      regions.sort(function (x, y) { return y[1] - x[1]; });
+      return { total: a.total || 0, today: (a.days[d] || 0), days: days, regions: regions, daysMap: a.days || {} };
+    } catch (e) { return { total: 0, today: 0, days: 0, regions: [], daysMap: {} }; }
+  }
+
+  /* ---------- Cloud (on demand only) ---------- */
+  function fbConfig() {
+    try {
+      if (typeof FB_CONFIG !== 'undefined' && FB_CONFIG && FB_CONFIG.projectId) return FB_CONFIG;
+    } catch (e) {}
+    return { apiKey: '<redacted>', authDomain: 'amr-mahdey-apps.firebaseapp.com', projectId: 'amr-mahdey-apps', storageBucket: 'amr-mahdey-apps.firebasestorage.app', messagingSenderId: '95599769424', appId: '1:95599769424:web:de0ec19dfe272e9e1bde55', measurementId: 'G-TYVZG08KG7' };
+  }
+  function measurementId() { try { var c = fbConfig(); return c.measurementId || ''; } catch (e) { return ''; } }
+
+  function loadScript(src, next) {
+    try {
+      var s = document.createElement('script');
+      s.src = src;
+      s.onload = function () { next(true); };
+      s.onerror = function () { next(false); };
+      document.head.appendChild(s);
+    } catch (e) { next(false); }
+  }
+  function ensureFirebase(done) {
+    try {
+      if (typeof firebase !== 'undefined' && firebase && firebase.apps && firebase.apps.length) { done(true); return; }
+      if (typeof fbLoadCloud === 'function') { try { fbLoadCloud(function (ok) { done(!!ok); }); return; } catch (e) {} }
+      /* Own minimal loader (files without fbLoadCloud): probe first so a
+         blocked network fails silently without creating <script> tags. */
+      var sig = (typeof AbortSignal !== 'undefined' && AbortSignal.timeout) ? AbortSignal.timeout(5000) : undefined;
+      var cfg = fbConfig();
+      fetch(SDK + 'firebase-app-compat.js', { method: 'GET', mode: 'no-cors', signal: sig }).then(function () {
+        loadScript(SDK + 'firebase-app-compat.js', function (ok1) {
+          if (!ok1) { done(false); return; }
+          loadScript(SDK + 'firebase-auth-compat.js', function (ok2) {
+            if (!ok2) { done(false); return; }
+            loadScript(SDK + 'firebase-firestore-compat.js', function (ok3) {
+              if (!ok3) { done(false); return; }
+              try {
+                if (!firebase.apps.length) firebase.initializeApp(cfg);
+                if (typeof fbInit === 'function') { try { fbInit(); } catch (e) {} }
+                done(true);
+              } catch (e) { done(false); }
+            });
+          });
+        });
+      }).catch(function () { done(false); });
+    } catch (e) { done(false); }
+  }
+  function ensureAnalytics() {
+    if (analyticsDone) return;
+    analyticsDone = true;
+    try {
+      if (!measurementId()) return;
+      if (typeof firebase === 'undefined' || !firebase || !firebase.apps || !firebase.apps.length) return;
+      if (typeof firebase.analytics === 'function') {
+        try { firebase.analytics(); firebase.analytics().logEvent('page_view', { app: APP_ID }); } catch (e) {}
+        return;
+      }
+      loadScript(SDK + 'firebase-analytics-compat.js', function (ok) {
+        try { if (ok && typeof firebase.analytics === 'function') { firebase.analytics(); firebase.analytics().logEvent('page_view', { app: APP_ID }); } } catch (e) {}
+      });
+    } catch (e) {}
+  }
+
+  function syncCloudVisit() {
+    try {
+      if (typeof firebase === 'undefined' || !firebase || !firebase.apps || !firebase.apps.length) return;
+      var o = loadStore();
+      if (!o.cloud) o.cloud = {};
+      var d = todayStr();
+      if (o.cloud[APP_ID] === d) return; /* already counted this device today */
+      var db = firebase.firestore();
+      var inc = firebase.firestore.FieldValue.increment(1);
+      var ts = firebase.firestore.FieldValue.serverTimestamp();
+      var r = regionInfo();
+      var rollup = { totalVisits: inc, updatedAt: ts };
+      rollup['regions.' + r.key] = inc;
+      var day = { visits: inc };
+      day['regions.' + r.key] = inc;
+      var b = db.batch();
+      b.set(db.collection('stats-v1').doc(APP_ID), rollup, { merge: true });
+      b.set(db.collection('stats-v1').doc(APP_ID).collection('days').doc(d), day, { merge: true });
+      b.commit().then(function () {
+        try { o.cloud[APP_ID] = d; saveStore(o); } catch (e) {}
+        try { renderAll(); } catch (e) {}
+      }).catch(function () { /* rules not applied / offline: stay local-only, silent */ });
+    } catch (e) {}
+  }
+
+  function readCloud(cb) {
+    try {
+      if (typeof firebase === 'undefined' || !firebase || !firebase.apps || !firebase.apps.length) { cb(null); return; }
+      var db = firebase.firestore();
+      var d = todayStr();
+      db.collection('stats-v1').doc(APP_ID).get().then(function (snap) {
+        var roll = snap && snap.exists ? snap.data() : null;
+        db.collection('stats-v1').doc(APP_ID).collection('days').doc(d).get().then(function (dsnap) {
+          var day = dsnap && dsnap.exists ? dsnap.data() : null;
+          cb({ total: roll && typeof roll.totalVisits === 'number' ? roll.totalVisits : 0, today: day && typeof day.visits === 'number' ? day.visits : 0, regions: roll && roll.regions ? roll.regions : {}, hasData: !!(roll || day) });
+        }).catch(function () { cb(roll ? { total: roll.totalVisits || 0, today: 0, regions: roll.regions || {}, hasData: true } : null); });
+      }).catch(function () { cb(null); });
+    } catch (e) { cb(null); }
+  }
+  function readCloudWeek(cb) {
+    try {
+      if (typeof firebase === 'undefined' || !firebase || !firebase.apps || !firebase.apps.length) { cb(null); return; }
+      var db = firebase.firestore();
+      var days = lastNDays(7);
+      var col = db.collection('stats-v1').doc(APP_ID).collection('days');
+      var jobs = days.map(function (dd) { return col.doc(dd).get(); });
+      Promise.all(jobs).then(function (snaps) {
+        var vals = [], any = false;
+        for (var i = 0; i < snaps.length; i++) {
+          var v = 0;
+          try { if (snaps[i] && snaps[i].exists && typeof snaps[i].data().visits === 'number') { v = snaps[i].data().visits; any = true; } } catch (e) {}
+          vals.push(v);
+        }
+        cb(any ? { days: days, values: vals } : null);
+      }).catch(function () { cb(null); });
+    } catch (e) { cb(null); }
+  }
+
+  function cloudNow() {
+    if (cloudAttempted) { try { renderAll(); } catch (e) {} return; }
+    cloudAttempted = true;
+    try {
+      ensureFirebase(function (ok) {
+        try {
+          if (ok) {
+            cloudReady = true; ensureAnalytics(); syncCloudVisit();
+            readCloud(function (c) { try { cloudCache = c; renderAll(); } catch (e) {} });
+            readCloudWeek(function (w) { try { cloudWeekCache = w; renderAll(); } catch (e) {} });
+          } else { try { renderAll(); } catch (e) {} }
+        } catch (e) {}
+      });
+    } catch (e) {}
+  }
+
+  /* ---------- Dashboard rendering (mockup layout) ---------- */
+  function statCard(label, val, sub) {
+    return '<div class="amr-stats-card"><div class="amr-stats-num">' + esc(val) + '</div><div class="amr-stats-lbl">' + esc(label) + '</div>' + (sub ? '<div class="amr-stats-sub">' + esc(sub) + '</div>' : '') + '</div>';
+  }
+  function barRows(items, maxVal) {
+    /* items: [[label, value]] — relative bars, value labels. */
+    if (!items || !items.length) return '<p class="amr-stats-empty">' + esc(t('noVisitsYet')) + '</p>';
+    var max = maxVal || 0;
+    for (var i = 0; i < items.length; i++) if (items[i][1] > max) max = items[i][1];
+    if (max <= 0) max = 1;
+    var h = '<ul class="amr-stats-bars">';
+    for (var j = 0; j < items.length; j++) {
+      var w = Math.round((items[j][1] / max) * 100);
+      h += '<li><span class="amr-stats-bar-lbl">' + esc(items[j][0]) + '</span><span class="amr-stats-bar-track"><span class="amr-stats-bar-fill" style="width:' + w + '%"></span></span><b>' + items[j][1] + '</b></li>';
+    }
+    return h + '</ul>';
+  }
+  function chartHtml(L) {
+    var days = lastNDays(7);
+    var vals = [], srcLocal = true;
+    if (cloudWeekCache && cloudWeekCache.values) { vals = cloudWeekCache.values; srcLocal = false; }
+    else { for (var i = 0; i < days.length; i++) vals.push((L.daysMap[days[i]] || 0)); }
+    var max = 0;
+    for (var j = 0; j < vals.length; j++) if (vals[j] > max) max = vals[j];
+    if (max <= 0) max = 1;
+    var h = '<h4>' + esc(t('last7Days')) + ' <span class="amr-stats-sub">(' + esc(srcLocal ? t('thisDevice') : t('allDevices')) + ')</span></h4><div class="amr-stats-chart">';
+    for (var k = 0; k < days.length; k++) {
+      var pct = Math.round((vals[k] / max) * 100);
+      h += '<div class="amr-stats-chart-col"><span class="amr-stats-chart-val">' + vals[k] + '</span><span class="amr-stats-chart-bar" style="height:' + Math.max(pct, 2) + '%"></span><span class="amr-stats-chart-lbl">' + esc(days[k].slice(5)) + '</span></div>';
+    }
+    return h + '</div>';
+  }
+  function ageHtml() {
+    var h = '<h4>' + esc(t('ageTitle')) + '</h4><ul class="amr-stats-agebars">';
+    for (var i = 0; i < AGE_BRACKETS.length; i++) {
+      h += '<li><span class="amr-stats-bar-lbl">' + esc(AGE_BRACKETS[i]) + '</span><span class="amr-stats-bar-track"><span class="amr-stats-bar-fill" style="width:0%"></span></span><b>–</b></li>';
+    }
+    return h + '</ul><p class="amr-stats-age">' + esc(t('ageNote')) + '</p>';
+  }
+  function egyptHtml(regions) {
+    var cairo = 0;
+    for (var i = 0; i < regions.length; i++) if (regions[i][0] === 'Africa/Cairo') cairo = regions[i][1];
+    if (!cairo) return '';
+    return '<h4>' + esc(t('egyptRegions')) + '</h4><ul class="amr-stats-bars"><li><span class="amr-stats-bar-lbl">' + esc(t('cairoLabel')) + '</span><span class="amr-stats-bar-track"><span class="amr-stats-bar-fill" style="width:100%"></span></span><b>' + cairo + '</b></li></ul><p class="amr-stats-note">' + esc(t('egyptNote')) + '</p>';
+  }
+  function perAppHtml(store) {
+    var h = '<ul class="amr-stats-bars">';
+    for (var i = 0; i < APP_IDS.length; i++) {
+      var a = store.apps && store.apps[APP_IDS[i]];
+      h += '<li><span class="amr-stats-bar-lbl">' + esc(APP_NAMES[APP_IDS[i]] || APP_IDS[i]) + '</span><b>' + (a ? (a.total || 0) : 0) + ' ' + esc(t('visits')) + '</b></li>';
+    }
+    return h + '</ul>';
+  }
+  function cloudRegionsObj(obj) {
+    var out = [];
+    try { for (var k in obj) out.push([k.replace(/_/g, '/'), obj[k]]); } catch (e) {}
+    out.sort(function (x, y) { return y[1] - x[1]; });
+    return out.slice(0, 5);
+  }
+  function renderInto(el) {
+    try {
+      if (!el) return;
+      var L = localStats();
+      var store = loadStore();
+      var mid = measurementId();
+      var c = cloudCache;
+      var total = (c && c.hasData) ? c.total : L.total;
+      var today = (c && c.hasData) ? c.today : L.today;
+      var unique = (c && c.hasData) ? c.today : '–';
+      var regions = (c && c.hasData && c.regions) ? cloudRegionsObj(c.regions) : L.regions.slice(0, 5);
+      var regionCount = (c && c.hasData && c.regions) ? Object.keys(c.regions).length : L.regions.length;
+      var src = (c && c.hasData) ? t('allDevices') : t('thisDevice');
+
+      var h = '<div class="amr-stats" dir="auto">';
+      h += '<h3 class="amr-stats-title">' + esc(t('statsTitle')) + '</h3>';
+      h += '<p class="amr-stats-daysline">' + esc(t('daysVisited')) + ': <b>' + L.days + '</b> · ' + esc(src) + '</p>';
+      h += '<div class="amr-stats-cards">';
+      h += statCard(t('totalVisits'), total, src);
+      h += statCard(t('todayVisits'), today, src);
+      h += statCard(t('uniqueVisitors'), unique, (c && c.hasData) ? '' : t('uniqueNeedCloud'));
+      h += statCard(t('regionsCount'), regionCount, '');
+      h += '</div>';
+      h += chartHtml(L);
+      h += '<h4>' + esc(t('region')) + '</h4>' + barRows(regions);
+      h += egyptHtml(regions);
+      h += '<h4>' + esc(APP_NAMES[APP_ID] || APP_ID) + ' — ' + esc(t('statsTitle')) + '</h4>' + perAppHtml(store);
+      h += ageHtml();
+      h += '<div class="amr-stats-cloud" data-amr-stats-cloud>';
+      if (!cloudReady) h += '<p class="amr-stats-note">' + esc(t('cloudUnavailable')) + '</p>';
+      else h += '<p class="amr-stats-note">' + esc(t('cloudNote')) + '</p>';
+      h += '<button type="button" class="amr-stats-refresh" data-amr-stats-refresh>' + esc(t('refresh')) + '</button></div>';
+      if (!mid) h += '<p class="amr-stats-note">' + esc(t('analyticsOff')) + '</p>';
+      h += '</div>';
+      el.innerHTML = h;
+      var btn = el.querySelector('[data-amr-stats-refresh]');
+      if (btn) btn.addEventListener('click', function () { try { cloudNow(); } catch (e) {} });
+    } catch (e) {}
+  }
+  function renderAggregate(el) {
+    try {
+      var store = loadStore();
+      var mid = measurementId();
+      var tot = 0, tod = 0, d = todayStr();
+      for (var k in (store.apps || {})) { tot += (store.apps[k].total || 0); tod += ((store.apps[k].days && store.apps[k].days[d]) || 0); }
+      var h = '<div class="amr-stats" dir="auto"><h3 class="amr-stats-title">' + esc(t('statsTitle')) + '</h3>';
+      h += '<div class="amr-stats-cards">'
+        + statCard(t('totalVisits'), tot, t('thisDevice'))
+        + statCard(t('todayVisits'), tod, t('thisDevice'))
+        + statCard(t('uniqueVisitors'), '–', t('uniqueNeedCloud'))
+        + statCard(t('regionsCount'), countRegions(store), '')
+        + '</div>';
+      h += '<h4>' + esc(t('statsTitle')) + '</h4>' + perAppHtml(store);
+      h += ageHtml();
+      h += '<div class="amr-stats-cloud" data-amr-stats-cloud><p class="amr-stats-note">' + esc(t('cloudUnavailable')) + '</p>'
+        + '<button type="button" class="amr-stats-refresh" data-amr-stats-refresh>' + esc(t('refresh')) + '</button></div>';
+      if (!mid) h += '<p class="amr-stats-note">' + esc(t('analyticsOff')) + '</p>';
+      h += '</div>';
+      el.innerHTML = h;
+      var btn = el.querySelector('[data-amr-stats-refresh]');
+      if (btn) btn.addEventListener('click', function () { try { cloudNow(); } catch (e) {} });
+    } catch (e) {}
+    function countRegions(s) { var seen = {}; try { for (var k in (s.apps || {})) { var r = s.apps[k].regions || {}; for (var z in r) seen[z] = 1; } } catch (e) {} var n = 0; for (var q in seen) n++; return n; }
+  }
+  function renderAll() {
+    try {
+      var els = document.querySelectorAll('[data-amr-stats]');
+      for (var i = 0; i < els.length; i++) renderInto(els[i]);
+      var aggs = document.querySelectorAll('[data-amr-stats-all]');
+      for (var j = 0; j < aggs.length; j++) renderAggregate(aggs[j]);
+    } catch (e) {}
+  }
+
+  /* Init: record the visit locally, render any stats containers, arm the
+     one-time first-interaction cloud trigger. No network here. */
+  try { recordLoad(); } catch (e) {}
+  try {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', function () { try { renderAll(); } catch (e) {} });
+    } else { renderAll(); }
+  } catch (e) {}
+  try {
+    var armed = false;
+    var arm = function () {
+      if (armed) return; armed = true;
+      try { cloudNow(); } catch (e) {}
+    };
+    if (typeof window.addEventListener === 'function') {
+      window.addEventListener('pointerdown', arm, { once: true, passive: true });
+      window.addEventListener('keydown', arm, { once: true });
+      window.addEventListener('scroll', arm, { once: true, passive: true });
+    }
+    window.amrStatsCloudNow = function () { try { cloudNow(); } catch (e) {} };
+    window.amrStatsRender = function () { try { renderAll(); } catch (e) {} };
+    window.amrStatsAppId = APP_ID;
+  } catch (e) {}
+})();
 </script>
 </body>
 </html>
